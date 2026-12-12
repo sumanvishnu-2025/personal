@@ -1,0 +1,512 @@
+FAH SAND BOX FOR CORPORATE AND PRODUCT 
+--------------------------------
+Database server :- lvdbsi00171.cloud.bns 
+fclvdbsi001711/Spring2020 
+fclvdbsi001712/Spring2020
+fclvdbsi001713/Spring2020
+fclvdbsi001714/Spring2020
+fclvdbsi001715/Spring2020
+oracle/fahsan2020
+sys/PSysdev2017
+system/PSysdev2017
+xxbns/Pxxbnsfahdev
+
+Application Server:- lvappi01810.cloud.bns
+fclvappi018101/Spring2020
+fclvappi018102/Spring2020 
+fclvappi018103/Spring2020
+fclvappi018104/Spring2020
+fclvappi018105/Spring2020
+fahtrn/fahtest2020---/fahtrn2020
+apps/FAHdev2017
+weblogic/Passw0rd
+SYSADMIN/welcome321
+ASADMIN/
+INTERFACES/
+http://lvappi01810.cloud.bns:7003/console
+http://lvappi01810.cloud.bns:8002/OA_HTML/AppsLogin
+
+
+
+
+FAH DEV
+-------------------------
+Database server: lvdbsi00289.cloud.bns 
+fclvdbsi002891/Spring2020 
+fclvdbsi002892/Spring2020
+fclvdbsi002893/Spring2020
+fclvdbsi002894/Spring2020
+fclvdbsi002895/Spring2020
+oracle/fahdev2020
+sys/PSysdev2017
+system/PSysdev2017
+xxbns/Pxxbnsfahdev
+fahread/r3bg4Pfah3ev
+Application Server:- lvappi02622.cloud.bns/172.26.126.126
+fclvappi026221/Spring2020 
+fclvappi026222/Spring2020
+fclvappi026223/Spring2020
+fclvappi026224/Spring2020
+fclvappi026225/Spring2020
+pfahdev/Scotia44pfahdev
+APPS/FAHdev2017
+weblogic/Passw0rd
+sysadmin/welcome321
+ASADMIN/soaadmin123
+interfaces/1nt3rfac3sdev 
+http://lvappi02622.cloud.bns:7003/console
+http://lvappi02622.cloud.bns:8000/OA_HTML/AppsLogin
+
+FAH (IST)
+---------------
+Database Server : tocbfsdfdbi01lp.bns 
+server users:-
+pfahist/Spring2020
+oracle/0fsaa4BNS
+fahread/r3ad4Pfah1st
+Database users:-
+sys/sys123
+system/sys123
+xxbns/Pxxbnsfahist
+
+Application Server : lvappi02918.cloud.bns/172.26.141.164
+fclvappi029181/Spring2020
+fclvappi029182/Spring2020
+fclvappi029183/Spring2020
+fclvappi029184/Spring2020
+fclvappi029185/Spring2020
+pfahist/2nd43bsDV
+fahread/S3cur3Pfah
+pftpfah/4gldr5cZQ
+apps/apps3bsg11st
+sysadmin/pfah1stAdm1n 
+asadmin/Adm1n4S0a 
+weblogic/Passw0rd
+interfaces/1nt3rfac3sist
+http://lvappi02918.cloud.bns:7002/console
+http://lvappi02918.cloud.bns:8001/OA_HTML/AppsLogin
+
+FAH (GLD)
+---------------
+Database Server : tocbfsdfdbi01lp.bns  
+server users:- 
+pfahgld/Spring2020
+fahgldread/Pfahr3adg1d/FAHGLDREAD2021
+Database users:-
+sys/sys123
+system/sys123
+xxbns/Pxxbnsfahgld
+Application Server : lvappi02918.cloud.bns/172.26.141.164
+fclvappi029181/Spring2020
+fclvappi029182/Spring2020
+fclvappi029183/Spring2020
+fclvappi029184/Spring2020
+fclvappi029185/Spring2020
+pfahgld/PF37eGi49
+fahreadgld/Fsdr5oE9GLD
+pftpfah/4gldr5cZQ
+apps/apps3bsg1g1d
+weblogic/Passw0rd
+sysadmin/pfahg1dAdm1n
+asadmin/pfahg1dSoaAdmn
+interfaces/1nt3rfac3sg1d 
+http://lvappi02918.cloud.bns:7003/console
+http://lvappi02918.cloud.bns:8002/OA_HTML/AppsLogin
+
+FAH QAT
+-------------------------
+Database server:- tocbfahdbs01lp.bns/10.90.192.230 (PRIMARY ACTIVE DB)
+Database server:- tocbfahdbs02lp.bns/10.90.192.235 (SECONDARY ACTIVE DB)
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid5/
+fcid6/
+oracle/
+sys/HR358imP
+system/sys123
+xxbns/Pxxbnsfahqat
+fahread/Pfahr3adqat
+
+Application Server:- tocbfahaps01lp.bns/10.90.192.228 (PRIMARY ACTIVE APP)
+Application Server:- tocbfahaps02lp.bns/10.90.192.229 (SECONDARY ACTIVE APP)
+fcid1/
+fcid2/
+fcid3/
+fcid4/mZPqI48&j&wH/J%dfNyq3Uzjx4g5
+fcid5/
+fcid6/
+pfahqat/GQ49hIe74
+pftpfah/M5T6y9v4
+apps/apps3bsg10at
+weblogic/Passw0rd
+sysadmin/pfah0atAdm1n
+interfaces/1nt3rfac4sqat5
+LATEMBATCH/LATEMBATCH
+http://tocbfahaps01lp.bns:7002/console
+http://tocbfahaps01lp.bns:8000/OA_HTML/AppsLogin
+http://tocbfahaps02lp.bns:8000/OA_HTML/AppsLogin
+https://pfah-qat.bns/OA_HTML/AppsLogin
+
+GBM_USER/GBM_USER1
+
+FAH PROD
+-------------------------
+Database server:- tocgfahdbp01lp.bns/10.57.26.238 (PRIMARY ACTIVE DB)
+Database server:- tocgfahdbp02lp.bns/10.57.26.243 (SECONDARY ACTIVE DB)
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid5/
+fcid6/
+oracle/
+sys/
+system/sys123
+xxbns/Pxxbnsfahpr0d 
+fahread/Pfahr4bgprd
+
+Application Server:- tocgfahapp01lp.bns/10.57.26.236 (PRIMARY ACTIVE APP)
+Application Server:- tocgfahapp02lp.bns/10.57.26.237 (SECONDARY ACTIVE APP)
+fcid1/
+fcid2/
+fcid3/
+fcid4/x$GJb&D3IZ9Ij/mmn(7IU&nF4au&
+fcid5/
+fcid6/
+pfahprd/AL62fBw81
+pftpfah/L4E8y2w6
+apps/apps3bsg1prd
+weblogic/Passw0rd
+sysadmin/pfahPr0dAdm1n
+INTERFACES/
+http://tocgfahapp01lp.bns:7001/console
+http://tocgfahapp01lp.bns:8000/OA_HTML/AppsLogin
+http://tocgfahapp01lp.bns:8000/OA_HTML/AppsLogin
+https://pfah-prod.bns/OA_HTML/AppsLogin
+
+FAH DR
+-------------------------
+Database server:- tocbfahdbp01lp.bns/10.90.64.172 (PRIMARY PASSIVE DB)
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid5/
+fcid6/
+oracle/
+sys/
+system/
+xxbns/Pxxbnsfahpr0d 
+
+Application Server:- tocbfahapp01lp.bns/10.90.64.171 (PASSIVE APPLICATION NOT RUNNING)
+fcid1/
+fcid2/
+fcid3/
+fcid4/8EDb7dun)%r
+fcid5/
+fcid6/
+pfahprd/AL62fBw81
+pftpfah/L4E8y2w6
+apps/apps3bsg10at
+weblogic/Passw0rd
+sysadmin/pfah0atAdm1n
+INTERFACES/
+http://tocbfahapp01lp.bns:7001/console
+http://tocbfahapp01lp.bns:8000/OA_HTML/AppsLogin
+https://pfah-prod.bns/OA_HTML/AppsLogin
+
+./adstrtal.sh -mode=allnodes 
+
+
+Patching commands:- 
+cd /bns/patch/CPUAP2020
+cp -pr 30812019 28840822 26834480 $NE_BASE/EBSapps/patch/
+adop phase=prepare 
+adop phase=apply patches=26834480,28840822 workers=16
+adop phase=apply patches=30812019 workers=16 
+adop phase=finalize
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+adop phase=cleanup
+adop phase=fs_clone
+adop phase=prepare
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+
+cd /bns/patches/
+cp -pr 29158460 29119106 $NE_BASE/EBSapps/patch/
+adop phase=prepare -mode=allnodes 
+adop phase=apply patches=29158460,29119106 workers=16 -mode=allnodes
+adop phase=apply patches=30812019 workers=16  -mode=allnodes
+adop phase=finalize -mode=allnodes
+adop phase=cutover -mode=allnodes
+. /apps/PFAHQAT/EBSapps.env run
+adop phase=cleanup -mode=allnodes
+adop phase=fs_clone -mode=allnodes
+adop phase=prepare -mode=allnodes
+adop phase=cutover -mode=allnodes
+. /apps/PFAHQAT/EBSapps.env run
+
+DEVOPS TESTING 
+http://lvappi00188.bns:8001/Automation
+
+
+To Start Applications from First Node only. Use the below command:
+
+stop concurrent manager 
+sh adcmctl.sh stop -mode=allnodes 
+ps -ef | grep FNDLIBR 
+
+cd $ADMIN_SCRIPTS_HOME
+{ echo apps ; echo apps3bsg10at ; echo Passw0rd ; } | adstrtal.sh @ -nopromptmsg
+
+
+
+To Stop Applications for any one node. Use the below command :
+
+cd $ADMIN_SCRIPTS_HOME
+{ echo apps ; echo apps3bsg10at ; echo Passw0rd ; } | adstrtal.sh -mode=allnodes @ -nopromptmsg
+{ echo apps ; echo apps3bsg10at ; echo Passw0rd ; } | adstpall.sh -mode=allnodes @ -nopromptmsg
+
+Passw0rd 
+
+or run the scripts as below:
+cd /bns/Performance_Testing/testScripts
+./ActiveUserSubmit.sh 4 apps3bsg10at
+./ActiveUserSubmit.sh 100 apps3bsg10at
+./ActiveUserSubmit.sh 200 apps3bsg10at
+
+
+cd /bns_gpfs/bns/Performance_Testing/testScripts/NFT_TEST_REPORT
+cd /bns/Performance_Testing/testScripts/log_250320
+mv Test_Report_PFAHQAT_250320.html /bns/Performance_Testing/testScripts/NFT_TEST_REPORT
+cd /bns/Performance_Testing/testScripts/NFT_TEST_REPORT
+mv Test_Report_PFAHQAT_250320.html Test_Report_PFAHQAT_250320_Task2411_100users.html
+mv Test_Report_PFAHQAT_250320.html Test_Report_PFAHQAT_250320_Task905_200users.html
+
+
+[pfahqat@tocbfahaps01lp ~]$ cd $ADMIN_SCRIPTS_HOME
+[pfahqat@tocbfahaps01lp scripts]$
+[pfahqat@tocbfahaps01lp scripts]$ ./adadminsrvctl.sh start 
+
+
+starting only concurrent manger
+./adcmctl.sh start apps/<appspwd>
+./adcmctl.sh stop apps/<appspwd>
+./adcmctl.sh status apps/<appspwd>
+
+cd $FND_TOP/bin
+FNDCPASS apps/apps3bsg10at  0 Y system/sys123 USER INTERFACES 1nt3rfac4sqat5
+FNDCPASS apps/apps3bsg1prd 0 Y system/sys123 ORACLE SYS A4H7b3
+FNDCPASS apps/apps3bsg10at 0 Y system/sys123 ORACLE SYSTEM  sys123
+
+select bug_number,creation_date from ad_bugs where bug_number='21798309'; 
+ 
+FNDLOAD apps/apps3bsg10at 0 Y UPLOAD $FND_TOP/patch/115/import/afcpprog.lct XXBNS_FAH_MAP_SET_LOAD.ldt - WARNING=YES UPLOAD_MODE=REPLACE CUSTOM_MODE=FORCE
+
+FNDLOAD apps/apps3bsg10at 0 Y UPLOAD $FND_TOP/patch/115/import/afcpprog.lct XXBNS_FLEX_VALUES_LOAD.ldt - WARNING=YES UPLOAD_MODE=REPLACE CUSTOM_MODE=FORCE
+
+FNDLOAD apps/appspassword 0 Y UPLOAD $FND_TOP/patch/115/import/afcpprog.lct XXBNS_FAH_MAP_SET_LOAD.ldt - WARNING=YES UPLOAD_MODE=REPLACE CUSTOM_MODE=FORCE
+ 
+select * from fnd_concurrent_requests
+concurrent_program_id--> fnd_concurrent_programs_tl
+cd $APPLCSF/log
+cd $APPLCSF/out
+
+ 
+
+select logfile_name from fnd_concurrent_requests where request_id = 548994;
+
+select outfile_name from fnd_concurrent_requests where request_id = 548994;
+
+select logfile_name from fnd_concurrent_processes where concurrent_process_id=(select controlling_manager
+from fnd_concurrent_requests where 548994=548994);
+
+SELECT fcpp.concurrent_request_id req_id, fcp.node_name, fcp.logfile_name
+FROM fnd_conc_pp_actions fcpp, fnd_concurrent_processes fcp
+WHERE fcpp.processor_id = fcp.concurrent_process_id
+AND fcpp.action_type = 6
+AND fcpp.concurrent_request_id =548994;
+
+
+
+  
+  #!/bin/bash
+ping -c5 10.90.192.215 > /dev/null
+if [ $? -eq 0 ]
+  then
+    echo "IP is already up "
+    exit 0
+  else
+  ifconfig team0:1   10.90.192.215  netmask 255.255.252.0
+  
+  ifconfig team0:1 down 
+  
+  
+mkdir -p  /bns/$TWO_TASK/inbound/opics/data
+mkdir -p  /bns/$TWO_TASK/inbound/opics/ytd
+
+mkdir -p /bns/$TWO_TASK/inbound/IRE/AP
+mkdir -p /bns/$TWO_TASK/inbound/IRE/AM
+mkdir -p /app/BNS/$TWO_TASK/outbound/IRE/AP
+mkdir -p /app/BNS/$TWO_TASK/outbound/IRE/AM
+ 
+mkdir -p /bns/$TWO_TASK/archive/opics
+mkdir -p /bns/$TWO_TASK/archive/tlm/ire 
+mkdir -p /bns/$TWO_TASK/archive/thor/ire/ytd 
+mkdir -p /bns/$TWO_TASK/archive/thor/ire/manuals
+mkdir -p /bns/$TWO_TASK/archive/thor/ire/glosscmp13
+mkdir -p /bns/$TWO_TASK/archive/thor/ire/gsbl
+mkdir -p /bns/$TWO_TASK/archive/thor/ire/tabs
+mkdir -p /bns/$TWO_TASK/archive/thor/ire/risc
+mkdir -p /bns/$TWO_TASK/archive/thor/ire/epsilon
+
+mkdir -p /bns/$TWO_TASK/inbound/thor/ire/ytd
+mkdir -p /bns/$TWO_TASK/inbound/thor/ire/manuals
+mkdir -p /bns/$TWO_TASK/inbound/thor/ire/glosscmp13
+mkdir -p /bns/$TWO_TASK/inbound/thor/ire/gsbl
+mkdir -p /bns/$TWO_TASK/inbound/thor/ire/tabs
+mkdir -p /bns/$TWO_TASK/inbound/thor/ire/risc
+mkdir -p /bns/$TWO_TASK/inbound/thor/ire/epsilon
+
+mkdir -p /bns/$TWO_TASK/outbound/tlm/ire
+
+mkdir -p /bns/$TWO_TASK/outbound/pgl
+
+
+/app/BNS/{INSTANCE}/inbound/IRE/AP
+/app/BNS/{INSTANCE}/inbound/IRE/AM
+/app/BNS/{INSTANCE}/outbound/IRE/AP
+/app/BNS/{INSTANCE}/outbound/IRE/AM
+/app/BNS/{INSTANCE}/Archive/IRE 
+
+
+mkdir -p /bns/$TWO_TASK/inbound/reference/reference
+
+select distinct 'DROP VIEW XXBNS.'||VIEW_NAME||';' from dba_editioning_view_cols_ae where OWNER='XXBNS';
+
+
+
+
+FNDCPASS
+Usage: FNDCPASS logon 0 Y system/password mode username new_password
+where logon is username/password[@connect]
+system/password is password of the system account of that database
+mode is SYSTEM/USER/ORACLE/ALLORACLE
+username is the username where you want to change its password
+ NOTE: ALLORACLE mode acts on ALL DB users so username parameter is not used
+new_password is the new password in unencrypted format
+example FNDCPASS apps/apps 0 Y system/manager SYSTEM APPLSYS WELCOME
+FNDCPASS apps/apps 0 Y system/manager ORACLE GL      GL1
+FNDCPASS apps/apps 0 Y system/manager USER   VISION  WELCOME
+FNDCPASS apps/apps 0 Y system/manager ALLORACLE WELCOME
+
+
+
+
+for getting the concurrent logs:- 
+cd $APPLCSF/$APPLOG
+
+
+[pfahqat@tocbfahaps01lp PFAHQAT]$ grep -i s_smtp $CONTEXT_FILE
+         <hostname oa_var="s_smtphost" customized="yes">mailrelay</hostname>
+         <domain oa_var="s_smtpdomainname">bns</domain>
+
+
+
+---for deployment
+cd /bns/devops/<INSTNACE_NAME>/pfah
+
+curl -h -u <sid>:<passwd> /bns/devops/<INSTNACE_NAME>/pfah/pfah-<version>.zip https://af.cds.bns:443/artifactory/local-release-bns/fahdevops/pfah/<version>/pfah-<version>.zip
+
+./deploy.sh <INSTANCE_NAME_LOWER_CASE> pfah-<version>.zip <version>
+
+[pfahqat@tocbfahaps01lp ~]$ cd /bns/devops/PFAHQAT/pfah/
+curl -h -u s5026159:Asdf!786 /bns/devops/PFAHQAT/pfah/pfah-1.0.287.zip https://af.cds.bns:443/artifactory/local-release-bns/fahdevops/pfah/1.0.287/pfah-1.0.287.zip
+./deploy.sh pfahqat pfah-1.0.321.zip 1.0.321
+./deploy.sh pfahprd pfah-1.0.387.zip 1.0.387
+
+361520042471
+
+
+Process to kill concurrent requests which are struck :- 
+select v.request_id, s.sid,s.serial#,s.event,p.spid
+from apps.fnd_conc_requests_form_v v,v$process p,v$session s
+where v.request_id = '515652'
+and v.oracle_process_id = p.spid(+)
+and p.addr = s.paddr(+);
+
+SQL> alter system kill session ‘sid, serial#’
+
+UPDATE fnd_concurrent_requests
+SET phase_code = 'C', status_code = 'X'
+WHERE Request_id=&request_id
+
+commit
+
+pdbadmin/pdbadmintest 
+
+As root user. Run the below command.
+yum remove lesstif-0.95.2-8.el7.x86_64
+find location for openmotif21-2.1.30-11.el7.i686.rpm it should be somewhere under /bns
+and then run
+yum install openmotif21-2.1.30-11.el7.i686.rpm
+
+
+
+KNOWN ISSUES WHILE PATCHING :-
+
+IN PREPARE PHASE DURING VALIDATION 
+changed inventory.xml under /apps/oraInventory/ContentsXML/
+removed /bns_gpfs
+Running ADOP Fails With Error "ETCC Not Run In The Database Node" (Doc ID 2191678.1)
+
+
+select bug_number, 
+decode(bug_number,17020683, 'R12.2.3',
+17919161, 'R12.2.4',
+19676458, 'R12.2.5',
+21900901, 'R12.2.6',
+24690690, 'R12.2.7',
+26787767, 'R12.2.8',
+28840850, 'R12.2.9',
+30399999, 'R12.2.10',
+17909318, 'R12.ATG_PF.C.Delta.4',
+19245366, 'R12.ATG_PF.C.Delta.5',
+21900895, 'R12.ATG_PF.C.Delta.6',
+24690680, 'R12.ATG_PF.C.Delta.7',
+28840844, 'R12.ATG_PF.C.Delta.8',
+17023760, 'R12.AD.C.DELTA.3',
+17766337, 'R12.AD.C.DELTA.4',
+18283295, 'R12.AD.C.DELTA.5',
+19197270, 'R12.AD.C.DELTA.6',
+20745242, 'R12.AD.C.DELTA.7',
+21841299, 'R12.AD.C.DELTA.8',
+25178222, 'R12.AD.C.DELTA.9',
+25820806, 'R12.AD.C.DELTA.10',
+26834480, 'R12.AD.C.DELTA.11',
+30628681, 'R12.AD.C.DELTA.12',
+17893964, 'R12.TXK.C.DELTA.4',
+18288881, 'R12.TXK.C.DELTA.5',
+19330775, 'R12.TXK.C.DELTA.6',
+20784380, 'R12.TXK.C.DELTA.7',
+21830810, 'R12.TXK.C.DELTA.8',
+25180736, 'R12.TXK.C.DELTA.9',
+25828573, 'R12.TXK.C.DELTA.10',
+28840822, 'R12.TXK.C.DELTA.11',
+30735865, 'R12.TXK.C.DELTA.12',
+bug_number) ARU_RELEASE_NAME
+from apps.AD_BUGS b
+where b.BUG_NUMBER in ('17020683','17919161','19676458','21900901','24690690','26787767','28840850','17909318','19245366','21900895','24690680','28840844',
+'17023760','17766337','18283295','19197270','20745242','21841299','25178222','25820806','26834480','17893964','18288881','19330775',
+'20784380','21830810','25180736','25828573','28840822')
+order by ARU_RELEASE_NAME, BUG_NUMBER;
+
+
+CREATION OF ANY APPLICATION OF ANY ENVIRONMENT:-
+
+ 
+
+ 

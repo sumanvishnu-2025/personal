@@ -1,0 +1,982 @@
+STEP 1:- DATABASE PATCHING OF 12.1.2.0 TO LATEST LEVEL JAN 2021 PSU PATCHING
+
+COPY THE PATCHES FROM SOURCE TO TARGET SERVERS
+
+lvdbsi00134.cloud.bns:oracle:/u07/patch>
+cd /u07/patch/
+scp -pr oracle@lvdbsi00171.cloud.bns:/u07/patch/19CUPGRADE .
+
+
+STEP 2:- OPATCH TO LATEST LEVEL 
+
+cd ~
+. FAHDEV_lvdbsi00134.env
+cd /u07/patch/19CUPGRADE
+cp -pr p6880880_122010_Linux-x86-64.zip $ORACLE_HOME
+cd $ORACLE_HOME
+mv OPatch OPatch_old
+unzip p6880880_122010_Linux-x86-64.zip
+rm -rf p6880880_122010_Linux-x86-64.zip
+lvdbsi00134.cloud.bns:oracle:/u07/oracle/FAHDEV/12.1.0/OPatch>./opatch version
+OPatch Version: 12.2.0.1.24
+
+OPatch succeeded.
+lvdbsi00134.cloud.bns:oracle:/u07/oracle/FAHDEV/12.1.0/OPatch>./opatch lspatches
+30614876;
+30973258;
+23604553;
+25099339;
+8975044;
+30216977;
+19068380;
+26798411;
+25139545;
+28682351;
+20123899;
+25305405;
+25906117;
+25599890;
+21321429;
+21967332;
+21904072;
+21864513;
+22098146;
+20887355;
+20181016;
+18793246;
+19472320;
+30700212;Database Patch Set Update : 12.1.0.2.200414 (30700212)
+30805558;Database PSU 12.1.0.2.200414, Oracle JavaVM Component (APR2020)
+
+OPatch succeeded.
+
+STEP 3:- CHECKING LATEST ETCC 
+
+cd /u07/patch/19CUPGRADE
+cp -pr p17537119_R12_GENERIC.zip ~
+cd ~
+rm -rf 17537119
+unzip p17537119_R12_GENERIC.zip -d 17537119
+cd 17537119
+lvdbsi00134.cloud.bns:oracle:/opt/oracle/17537119>./checkDBpatch.sh
+
+ +===============================================================+
+ |    Copyright (c) 2005, 2020 Oracle and/or its affiliates.     |
+ |                     All rights reserved.                      |
+ |             Oracle E-Business Suite Release 12.2              |
+ |          Database EBS Technology Codelevel Checker            |
+ +===============================================================+
+
+Validating context file: /u07/oracle/FAHDEV/12.1.0/appsutil/FAHDEV_lvdbsi00134.xml
+
+Using context file from currently set database environment:
+/u07/oracle/FAHDEV/12.1.0/appsutil/FAHDEV_lvdbsi00134.xml
+
+
+Starting Database EBS Technology Codelevel Checker, Version 120.83
+Thu Apr  1 18:48:40 EDT 2021
+Log file for this session : /opt/oracle/17537119/log/checkDBpatch_9268.log
+
+Identifying database release.
+Database release set to 12.1.0.2.
+
+Connecting to database.
+Database connection successful.
+
+Database FAHDEV is in READ WRITE mode.
+
+Identifying APPS and APPLSYS schema names.
+ - APPS schema : APPS
+ - APPLSYS schema : APPLSYS
+
+Checking for DB-ETCC results table.
+Table to store DB-ETCC results already exists in the database.
+
+Checking if InMemory option is enabled.
+InMemory option is not enabled in the database.
+
+Bugfix file ./db/onprem/txk_R1220_DB_base_bugs.xml : 120.0.12020000.58
+This file will be used for identifying missing bugfixes.
+
+Mapping file ./db/onprem/txk_R1220_DB_mappings.xml : 120.0.12020000.33
+This file will be used for mapping bugfixes to patches.
+
+Identified RDBMS DST version 18.
+
+Checking Bugfix XML file for 12.1.0.2_PSU
+
+Obtained list of bugfixes to be applied and the list to be rolled back.
+Now checking Database ORACLE_HOME.
+
+The opatch utility is version 12.2.0.1.19.
+DB-ETCC is compatible with this opatch version.
+
+Found patch records in the inventory.
+
+Checking Mapping XML file for 12.1.0.2.200414
+
+Patch mapping not available.
+Patch mapping data is not available for 12.1.0.2.200414
+Refer to Doc ID 1147107.1 for the required overlay patches for PSUs and Oracle E-Business Suite
+
+Some required one-off bugfixes are missing from the Database ORACLE_HOME.
+The missing bugfixes are:
+21322448
+22331786
+31404014
+31985579
+
+** Refer to MOS Doc ID "1147107.1:Database Patch Set Update Overlay Patches Required for Use with PSUs and Oracle E-Business Suite" to find the corresponding overlay patch that delivers the bug fix. **
+
+Apply the missing bugfixes and then rerun the script.
+
+Stored Technology Codelevel Checker results in the database FAHDEV successfully.
+
+Finished checking fixes for Oracle Database: Thu Apr  1 18:49:07 EDT 2021
+
+Log file for this session: /opt/oracle/17537119/log/checkDBpatch_9268.log
+
+===============================================================================
+
+STEP 4:- ROLLING BACK ALL THE PATCHES IN THE DATABASE 
+$ORACLE_HOME/OPatch/opatch lspatches
+$ORACLE_HOME/OPatch/opatch nrollback -id 30614876,30973258,23604553,25099339,8975044,30216977,19068380,26798411,25139545,28682351,20123899,25305405,25906117,25599890,21321429,21967332,21904072,21864513,22098146,20887355,20181016,18793246,19472320,30700212,30805558
+$ORACLE_HOME/OPatch/opatch lspatches
+
+STEP 5:- APPLYING THE DATABASE 12C JAN 2021 PSU
+cd /u07/patch/19CUPGRADE/JAN2021PSU/32126886/32126886/31985579DBPATCH
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/JAN2021PSU/32126886/32126886/32119956OJVMPATCH
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+
+STEP 5:- APPLYING THE DATABASE 12C JAN 2021 EBS APPLICATION PATCHES
+cd /u07/patch/19CUPGRADE/EBSPATCHES/19472320/19472320
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/18793246/18793246
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/20181016/20181016 
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/20887355/20887355
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/22098146/22098146
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/21864513/21864513
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/21904072/21904072
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/21967332/21967332 
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/21321429/21321429
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/25599890/25599890
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/25906117/25906117
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/21322448/21322448
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/20123899/20123899
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/25139545/25139545
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/8975044/8975044
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/23604553/23604553
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/30614876/30614876
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/31404014/31404014
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/31742685/31742685
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/15894842/15894842
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/25305405/25305405
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/32237081/32237081
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patch/19CUPGRADE/EBSPATCHES/32238530/32238530
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+
+lvdbsi00134.cloud.bns:oracle:/u07/patch/19CUPGRADE/EBSPATCHES/31404014/31404014>$ORACLE_HOME/OPatch/opatch lspatches
+31404014;
+15894842;
+32238530;
+32237081;
+25305405;
+31742685;
+30614876;
+23604553;
+8975044;
+25139545;
+20123899;
+21322448;
+25906117;
+25599890;
+21321429;
+21967332;
+21904072;
+21864513;
+22098146;
+20887355;
+20181016;
+18793246;
+19472320;
+32119956;Database PSU 12.1.0.2.210119,Oracle JavaVM Component (JAN2021)
+31985579;Database Patch Set Update : 12.1.0.2.210119 (31985579)
+
+OPatch succeeded.
+
+STEP 5:- APPLYING THE DATABASE 12C JAN 2021 PSU POST PATCHING 
+sqlplus / as sysdba
+startup
+exit
+cd $ORACLE_HOME/OPatch
+./datapatch -verbose
+
+
+cd ~
+. FAHDEV_lvdbsi00134.env
+cd ~/17537119/
+./checkDBpatch.sh
+lvdbsi00134.cloud.bns:oracle:/opt/oracle/17537119>./checkDBpatch.sh
+
+ +===============================================================+
+ |    Copyright (c) 2005, 2020 Oracle and/or its affiliates.     |
+ |                     All rights reserved.                      |
+ |             Oracle E-Business Suite Release 12.2              |
+ |          Database EBS Technology Codelevel Checker            |
+ +===============================================================+
+
+Validating context file: /u07/oracle/FAHDEV/12.1.0/appsutil/FAHDEV_lvdbsi00134.xml
+
+Using context file from currently set database environment:
+/u07/oracle/FAHDEV/12.1.0/appsutil/FAHDEV_lvdbsi00134.xml
+
+
+Starting Database EBS Technology Codelevel Checker, Version 120.83
+Thu Apr  1 20:25:09 EDT 2021
+Log file for this session : /opt/oracle/17537119/log/checkDBpatch_12693.log
+
+Identifying database release.
+Database release set to 12.1.0.2.
+
+Connecting to database.
+Database connection successful.
+
+Database FAHDEV is in READ WRITE mode.
+
+Identifying APPS and APPLSYS schema names.
+ - APPS schema : APPS
+ - APPLSYS schema : APPLSYS
+
+Checking for DB-ETCC results table.
+Table to store DB-ETCC results already exists in the database.
+
+Checking if InMemory option is enabled.
+InMemory option is not enabled in the database.
+
+Bugfix file ./db/onprem/txk_R1220_DB_base_bugs.xml : 120.0.12020000.58
+This file will be used for identifying missing bugfixes.
+
+Mapping file ./db/onprem/txk_R1220_DB_mappings.xml : 120.0.12020000.33
+This file will be used for mapping bugfixes to patches.
+
+Identified RDBMS DST version 18.
+
+Checking Bugfix XML file for 12.1.0.2_PSU
+
+Obtained list of bugfixes to be applied and the list to be rolled back.
+Now checking Database ORACLE_HOME.
+
+The opatch utility is version 12.2.0.1.24.
+DB-ETCC is compatible with this opatch version.
+
+Found patch records in the inventory.
+
+Checking Mapping XML file for 12.1.0.2.210119
+
+All the required one-off bugfixes are present in Database ORACLE_HOME.
+
+Stored Technology Codelevel Checker results in the database FAHDEV successfully.
+
+Finished checking fixes for Oracle Database: Thu Apr  1 20:25:23 EDT 2021
+
+Log file for this session: /opt/oracle/17537119/log/checkDBpatch_12693.log
+
+===============================================================================
+
+cd ~
+sqlplus / as sysdba
+@adgrants.sql apps
+
+sqlplus / as sysdba
+@?/rdbms/admin/utlrp.sql
+
+
+break on c1 skip 2
+set pages 999
+col c1 heading 'owner' format a15
+col c2 heading 'name' format a40
+col c3 heading 'type' format a15
+
+ttitle 'Invalid|Objects'
+
+select owner c1,object_type c3,object_name c2 from dba_objects where status != 'VALID'
+order by owner,object_type;
+
+Thu Apr 01                                                             page    1
+                                    Invalid
+                                    Objects
+
+owner           type            name
+--------------- --------------- ----------------------------------------
+APPS            FUNCTION        XXTEST
+                PACKAGE         DEVOPS_TEST_PKG
+                PACKAGE         XXBNS_GBM_SCUSA_FAH_PKG
+                PACKAGE BODY    XXBNS_GRM_NON_RETAIL_LOAD
+                PACKAGE BODY    XXBNS_AP_FAH_LINE_RECON_PKG
+                PACKAGE BODY    XXBNS_GBM_US_FAH_WEB_ADI_TEST
+                PACKAGE BODY    DEVOPS_TEST_PKG
+                PACKAGE BODY    XXBNS_THOR_FAH_EVENT_PKG_TEST
+                PACKAGE BODY    XXBNS_AP_PROCESS_PKG
+                PACKAGE BODY    XXBNS_GRM_RETAIL_LOAD
+                PACKAGE BODY    XXBNS_GBM_POC_SCUSA_FAH_PKG
+                PACKAGE BODY    XXBNS_FAH_TANGERINE_PKG
+                PACKAGE BODY    XXBNS_GBM_SCUSA_FAH_PKG
+                PACKAGE BODY    XXBNS_FAH_EVENTS_PKG_ASHEESH
+                PACKAGE BODY    XXBNS_FAH_EVENTS_PKG_TEST
+                PROCEDURE       XXBNS_TNG_STMT_HDR_TLR_GEN
+                PROCEDURE       XXBNS_RBC_INSERT_TO_CNTRL
+                PROCEDURE       XXBNS_TNG_BMO_LOAD
+                PROCEDURE       XXBNS_TNG_ADP_LOAD
+                PROCEDURE       XXBNS_ECR_ESG_LOAD
+                PROCEDURE       RBC_MAIN_TEST
+                PROCEDURE       TEST
+                PROCEDURE       SPV_REPORT
+                PROCEDURE       XXBNS_OGM_PS_OUTBOUND_EXTRACT
+                PROCEDURE       XXBNS_TEST_EMAIL
+                PROCEDURE       DEVOPS_TEST
+                PROCEDURE       PRC_ECR_PROCESSING
+                PROCEDURE       PRC_MAIN
+                PROCEDURE       PRC_INTERFACE_PROCESSING
+                PROCEDURE       XXBNS_FAH_TNG_INSRT_CNTL
+                PROCEDURE       XXBNS_PSEUDO_CLOSE
+                PROCEDURE       XXBNS_TNG_STM_STG_VALIDATION
+                PROCEDURE       XXBNS_SMS_UK_INSERT_TO
+                PROCEDURE       PRC_IMPORT_DATA
+                SYNONYM         XXBNS_FAH_TNG_TSY_STG
+                SYNONYM         XXBNS_AP_FAH_SUN_DYN_EXTRACT
+                SYNONYM         XXBNX_LM_IFRS16_FAH_INTER
+                SYNONYM         XXBNS_LM_IFRS16_TXN_STG
+                SYNONYM         XXBNS_IFRS_FAH_EVENT_INTER
+                SYNONYM         XXBNS_EGL91_EVENT_SUMMARY
+                SYNONYM         XXBNS_EGL91_PROCESS_SUMMARY
+                SYNONYM         XXBNS_FAH_GLOSSCMP2_STG
+                SYNONYM         XXBNS_FAH_GLOSSCMP3_STG
+                SYNONYM         XXBNS_FAH_GLOSSCMAN_STG
+                SYNONYM         XXBNS_AP_FAH_TXN_HDR_H
+                SYNONYM         XXBNS_GRM_AVG_OUTBOUND_EXTRACT
+                SYNONYM         XXBNS_FAH_CLEANUP_FAH_TRX_GT
+                SYNONYM         XXBNS_AP_FAH_POST_MGR_EXT_H
+                SYNONYM         XXBNS_AP_FAH_POST_MGR_EXTRACT
+                SYNONYM         XXBNS_FAH_TNG_STMT_TO
+                SYNONYM         XXBNS_FAH_THORGLOSS_STAGING
+                SYNONYM         XXBNS_LAST_PROC_DATE
+                SYNONYM         XXBNS_UK_VS_ACCOUNT
+                SYNONYM         XXBNS_AP_FAH_CQW_EXTRACT_1
+                SYNONYM         XXBNS_AP_FAH_CQW_PM_EXTRACT
+                SYNONYM         XXBNS_AP_FAH_CQW_PM_EXTRACT_H
+                SYNONYM         XXBNS_THOR_FAH_PROCESS_SUMMARY
+                VIEW            XXBNS_GBM_SLB_TXN_LINE_V
+
+
+EM_MONITOR      VIEW            SQL_RUNS
+
+
+XXBNS           PACKAGE BODY    XXBNS_ECR_FAH_EVENTS_PKG
+                VIEW            XXBNS_UK_VS_ACCOUNT#
+                VIEW            XXBNS_AP_FAH_CQW_EXTRACT_1#
+                VIEW            XXBNS_AP_FAH_CQW_PM_EXTRACT#
+                VIEW            XXBNS_AP_FAH_CQW_PM_EXTRACT_H#
+                VIEW            XXBNS_AP_FAH_SUN_DYN_EXTRACT#
+                VIEW            XXBNS_LAST_PROC_DATE#
+                VIEW            XXBNS_FAH_TNG_STMT_TO#
+                VIEW            XXBNS_AP_FAH_POST_MGR_EXTRACT#
+                VIEW            XXBNS_AP_FAH_POST_MGR_EXT_H#
+                VIEW            XXBNS_FAH_TNG_INTRIA_STG#
+                VIEW            XXBNS_EGL91_EVENT_SUMMARY#
+                VIEW            XXBNS_EGL91_PROCESS_SUMMARY#
+                VIEW            XXBNS_FAH_GLOSSCMP2_STG#
+                VIEW            XXBNS_FAH_GLOSSCMP3_STG#
+                VIEW            XXBNS_FAH_GLOSSCMAN_STG#
+                VIEW            XXBNS_FAH_THORGLOSS_STAGING#
+                VIEW            XXBNS_FAH_TNG_TSY_STG#
+                VIEW            XXBNX_LM_IFRS16_FAH_INTER#
+                VIEW            XXBNS_IFRS_TXN_STG#
+                VIEW            XXBNS_IFRS_FAH_EVENT_INTER#
+                VIEW            XXBNS_FAH_CLEANUP_FAH_TRX_GT#
+                VIEW            XXBNS_THOR_FAH_PROCESS_SUMMAR#
+                VIEW            XXBNS_AP_FAH_TXN_HDR_H#
+                VIEW            XXBNS_GRM_AVG_OUTBOUND_EXTRAC#
+
+
+
+84 rows selected.
+
+STEP 6:- JAVA PATCHING ON DB SERVER 
+cd ~
+. FAHDEV_lvdbsi00134.env
+cd /u07/patch/19CUPGRADE/JAVA
+cp -pr jre-7u291-linux-x64.tar.gz $ORACLE_HOME/appsutil
+echo $ORACLE_HOME
+$ORACLE_HOME/appsutil/jre/bin/java -version
+cd $ORACLE_HOME/appsutil
+tar -zxvf jre-7u291-linux-x64.tar.gz
+mv jre jre_`date +%d%m%y`
+mv jre1.7.0_291 jre
+$ORACLE_HOME/appsutil/jre/bin/java -version
+
+STEP 7:- BACK UP THE ORACLE HOME 
+sqlplus / as sysdba
+shut immediate
+exit
+cd /u07/oracle or cd /u01
+tar -cvf FAHDEV_`date +%d%m%y`.tar FAHDEV/ --exclude={"12.1.0_orig"}
+
+
+THIS COMPLETE THE DATABASE PATCHING FOR 12C DATABASE TO JAN 2021 PSU
+-----------APPLICATION SPECTIFIC PATCHING---------------
+
+Oracle E-Business Suite 12.2 Patching Technology Components Guide (Doc ID 1355068.1)
+Oracle E-Business Suite Release 12 Critical Patch Update Knowledge Document (January 2021) (Doc ID 2737201.1)
+Applying the Latest AD and TXK Release Update Packs to Oracle E-Business Suite Release 12.2 (Doc ID 1617461.1)
+
+
+TAKE BACKUP OF FS1 FILE SYSTEM
+
+
+ON THE DATABASE SERVER:- 
+select bug_number, 
+decode(bug_number,17020683, 'R12.2.3',
+17919161, 'R12.2.4',
+19676458, 'R12.2.5',
+21900901, 'R12.2.6',
+24690690, 'R12.2.7',
+26787767, 'R12.2.8',
+28840850, 'R12.2.9',
+30399999, 'R12.2.10',
+17909318, 'R12.ATG_PF.C.Delta.4',
+19245366, 'R12.ATG_PF.C.Delta.5',
+21900895, 'R12.ATG_PF.C.Delta.6',
+24690680, 'R12.ATG_PF.C.Delta.7',
+28840844, 'R12.ATG_PF.C.Delta.8',
+17023760, 'R12.AD.C.DELTA.3',
+17766337, 'R12.AD.C.DELTA.4',
+18283295, 'R12.AD.C.DELTA.5',
+19197270, 'R12.AD.C.DELTA.6',
+20745242, 'R12.AD.C.DELTA.7',
+21841299, 'R12.AD.C.DELTA.8',
+25178222, 'R12.AD.C.DELTA.9',
+25820806, 'R12.AD.C.DELTA.10',
+26834480, 'R12.AD.C.DELTA.11',
+30628681, 'R12.AD.C.DELTA.12',
+17893964, 'R12.TXK.C.DELTA.4',
+18288881, 'R12.TXK.C.DELTA.5',
+19330775, 'R12.TXK.C.DELTA.6',
+20784380, 'R12.TXK.C.DELTA.7',
+21830810, 'R12.TXK.C.DELTA.8',
+25180736, 'R12.TXK.C.DELTA.9',
+25828573, 'R12.TXK.C.DELTA.10',
+28840822, 'R12.TXK.C.DELTA.11',
+30735865, 'R12.TXK.C.DELTA.12',
+bug_number) ARU_RELEASE_NAME
+from apps.AD_BUGS b
+where b.BUG_NUMBER in ('17020683','17919161','19676458','21900901','24690690','26787767','28840850','17909318','19245366','21900895','24690680','28840844',
+'17023760','17766337','18283295','19197270','20745242','21841299','25178222','25820806','26834480','17893964','18288881','19330775',
+'20784380','21830810','25180736','25828573','28840822')
+order by ARU_RELEASE_NAME, BUG_NUMBER;
+
+BUG_NUMBER                     ARU_RELEASE_NAME
+------------------------------ ------------------------------
+17020683                       R12.2.3
+17919161                       R12.2.4
+19676458                       R12.2.5
+21900901                       R12.2.6
+17023760                       R12.AD.C.DELTA.3
+17766337                       R12.AD.C.DELTA.4
+18283295                       R12.AD.C.DELTA.5
+19197270                       R12.AD.C.DELTA.6
+20745242                       R12.AD.C.DELTA.7
+21841299                       R12.AD.C.DELTA.8
+25178222                       R12.AD.C.DELTA.9
+
+BUG_NUMBER                     ARU_RELEASE_NAME
+------------------------------ ------------------------------
+17909318                       R12.ATG_PF.C.Delta.4
+19245366                       R12.ATG_PF.C.Delta.5
+21900895                       R12.ATG_PF.C.Delta.6
+17893964                       R12.TXK.C.DELTA.4
+18288881                       R12.TXK.C.DELTA.5
+19330775                       R12.TXK.C.DELTA.6
+20784380                       R12.TXK.C.DELTA.7
+21830810                       R12.TXK.C.DELTA.8
+25180736                       R12.TXK.C.DELTA.9
+
+20 rows selected.
+
+STEP 1:- APPLY LATEST R12.AD.C.DELTA.X AND R12.TXK.C.DELTA.X AND R12.ATG_PF.C.Delta.X ON APP SERVER 
+
+APPLY 25820806 R12.AD.C.DELTA.10 AND 25828573 R12.TXK.C.DELTA.10
+ON APP SERVER
+cd $APPL_TOP/admin
+cp -pr adgrants.sql adgrants_old.sql
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/25820806/admin
+cp -pr adgrants.sql $APPL_TOP/admin
+
+ON DB SERVER
+cd ~
+scp -pr fahdev@lvappi01505.cloud.bns:/bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/25820806/admin/adgrants.sql .
+cd $ORACLE_HOME/appsutil/admin
+cp -pr adgrants.sql adgrants_old.sql
+cp -pr ~/adgrants.sql .
+sqlplus / as sysdba
+@$ORACLE_HOME/appsutil/admin/adgrants.sql apps
+
+ON APP SERVER
+. /apps/fahdev/EBSapps.env run
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/
+cp -pr 25820806 25828573 $NE_BASE/EBSapps/patch/
+adop phase=prepare
+adop phase=apply patches=25820806 workers=16 
+adop phase=apply patches=25828573 workers=16 
+
+APPLY 26834480 R12.AD.C.DELTA.11 AND 28840822 R12.TXK.C.DELTA.11
+ON APP SERVER
+cd $APPL_TOP/admin
+cp -pr adgrants.sql adgrants_old.sql
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/26834480/admin
+cp -pr adgrants.sql $APPL_TOP/admin
+
+ON DB SERVER
+cd ~
+scp -pr fahdev@lvappi01505.cloud.bns:/bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/26834480/admin/adgrants.sql .
+cd $ORACLE_HOME/appsutil/admin
+cp -pr adgrants.sql adgrants_old.sql
+cp -pr ~/adgrants.sql .
+sqlplus / as sysdba
+@$ORACLE_HOME/appsutil/admin/adgrants.sql apps
+
+ON APP SERVER
+. /apps/fahdev/EBSapps.env run
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/
+cp -pr 26834480 28840822 $NE_BASE/EBSapps/patch/
+adop phase=apply patches=26834480 workers=16 
+adop phase=apply patches=28840822 workers=16 
+
+APPLY 30628681 R12.AD.C.DELTA.12 AND 30735865 R12.TXK.C.DELTA.12
+ON APP SERVER
+cd $APPL_TOP/admin
+cp -pr adgrants.sql adgrants_old.sql
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/30628681/admin
+cp -pr adgrants.sql $APPL_TOP/admin
+
+ON DB SERVER
+cd ~
+scp -pr fahdev@lvappi01505.cloud.bns:/bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/30628681/admin/adgrants.sql .
+cd $ORACLE_HOME/appsutil/admin
+cp -pr adgrants.sql adgrants_old.sql
+cp -pr ~/adgrants.sql .
+sqlplus / as sysdba
+@$ORACLE_HOME/appsutil/admin/adgrants.sql apps
+
+ON APP SERVER
+. /apps/fahdev/EBSapps.env run
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/
+cp -pr 30628681 30735865 $NE_BASE/EBSapps/patch/
+adop phase=apply patches=30628681 workers=16 
+adop phase=apply patches=30735865 workers=16 
+
+-------------DO NOT APPLY--------
+APPLY 24690680 R12.ATG_PF.C.Delta.7
+. /apps/fahdev/EBSapps.env run
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/R12AD/
+cp -pr 24690680 $NE_BASE/EBSapps/patch/
+adop phase=apply patches=24690680 workers=16 
+-------------DO NOT APPLY--------
+
+STEP 2:- JAN 2021 PSU EBS FOR RUN AND PATCH FS ON APP SERVER
+
+ON APP SERVER 
+. /apps/fahdev/EBSapps.env run
+cd $AD_TOP/bin
+perl $AD_TOP/bin/admsi.pl -patch_top=/bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/JAN2021PSU/32071646 -appspass=FAHdev2017
+
+ON DB SERVER 
+cd .
+. FAHDEV_lvdbsi00134.env 
+PRE REQ FOR JAN 2021 PSU IS TO RUN adgrants.sql on DB SERVER 
+cd $ORACLE_HOME/appsutil/admin
+cp -pr adgrants.sql adgrants_`date +%d%m%y`.sql
+scp -pr fahdev@lvappi01505.cloud.bns:/bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/JAN2021PSU/32071646/admin/adgrants.sql .
+cp -pr adgrants.sql ~
+sqlplus / as sysdba
+@$ORACLE_HOME/appsutil/admin/adgrants.sql apps
+
+ON APP SERVER ( APPLY 32071646 on APP SERVER)
+. /apps/fahdev/EBSapps.env run
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/JAN2021PSU
+cp -pr 32071646 $NE_BASE/EBSapps/patch/
+adop phase=apply patches=32071646 workers=16 
+
+
+STEP 3:- ADDITIONAL PATCHES FOR EBS ON APP SERVER
+. /apps/fahdev/EBSapps.env run
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/ADDCPU
+cp -pr 29662975 26282050 25229413 25820377 30980446 31206584 31745931  $NE_BASE/EBSapps/patch/
+adop phase=apply patches=29662975,26282050,25229413,25820377,30980446,31206584,31745931 workers=16 
+
+STEP 4:- ADDITINAL PATCHES FOR 19C DATABASE UPGRADE
+. /apps/fahdev/EBSapps.env run
+cd /bns/fahdev/patches/19CUPGRADE/EBS19CUPGRADE
+cp -pr 25452805 26052406 26327394 26521736 28732161 29604243 30433124 31088182 31764501 31800803 31349591 29914546 $NE_BASE/EBSapps/patch/
+adop phase=apply patches=25452805,26052406,26327394,26521736,28732161,29604243,30433124,31088182,31764501,31800803,31349591,29914546 workers=16 
+adop phase=finalize
+adop phase=cutover
+. /apps/fahdev/EBSapps.env run
+adop phase=cleanup
+adop phase=fs_clone
+adop phase=prepare
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+
+STEP 5:- Before the Database Installation PERFORM FINAL ADOP PATCHING STEPS
+
+Complete patching cycle and remove adop created editions
+As the owner of the source administration server, run any of the following commands not previously run. This will clean up the editions created by previous adop patching cycles. These commands also complete any open patching cycle.
+
+On the current run file system:
+$ adop phase=prepare
+$ adop phase=actualize_all
+$ adop phase=finalize finalize_mode=full
+$ adop phase=cutover
+On the new run file system:
+$ adop phase=cleanup cleanup_mode=full
+
+ON THE DATABASE SERVER:- 
+sqlplus / as sysdba
+show parameter optimizer_adaptive_features -- should be false
+show parameter _disable_actualization_for_grant -- shoild be true
+alter system set "_disable_actualization_for_grant"=true;
+ALTER SYSTEM SET OPTIMIZER_ADAPTIVE_FEATURES=FALSE SCOPE=BOTH;
+col OWNER format a20
+col OBJECT_TYPE format a20
+col OBJECT_NAME format a20
+SELECT owner, object_type, object_name FROM all_objects WHERE status = 'INVALID';
+@?/rdbms/admin/utlrp.sql
+col OWNER format a20
+col OBJECT_TYPE format a20
+col OBJECT_NAME format a20
+SELECT owner, object_type, object_name FROM all_objects WHERE status = 'INVALID';
+
+STEP 6:- WLS Oracle WebLogic Server 10.3.6.0 PATCHING ON RUN AND PATCH FS
+
+. /apps/fahdev/EBSapps.env run
+cd $FMW_HOME/utils/bsu
+cp -pr bsu.sh bsu_org.sh
+cat bsu.sh |grep UseParallelGC
+vi bsu.sh
+cat bsu.sh |grep UseParallelGC
+cd $FMW_HOME/utils/bsu/cache_dir
+unzip /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/p32052267_1036_Generic.zip
+unzip /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/p13845626_10360210119_Generic.zip
+ls -ltr 1YWL.jar patch-catalog_27373.xml README.html README.txt
+ls -ltr HJT5.jar patch-catalog_27400.xml README.txt
+echo $FMW_HOME
+cd $FMW_HOME/utils/bsu
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+nohup bsu.sh -remove -patchlist=KYRS -prod_dir=$FMW_HOME/wlserver_10.3 -verbose &
+nohup bsu.sh -remove -patchlist=NA7A -prod_dir=$FMW_HOME/wlserver_10.3 -verbose &
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+nohup bsu.sh -install -patch_download_dir=$FMW_HOME/utils/bsu/cache_dir  -patchlist=1YWL -prod_dir=$FMW_HOME/wlserver_10.3 &
+nohup bsu.sh -install -patch_download_dir=$FMW_HOME/utils/bsu/cache_dir  -patchlist=HJT5 -prod_dir=$FMW_HOME/wlserver_10.3 &
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+
+. /apps/fahdev/EBSapps.env patch
+cd $FMW_HOME/utils/bsu
+cp -pr bsu.sh bsu_org.sh
+cat bsu.sh |grep UseParallelGC
+vi bsu.sh
+cat bsu.sh |grep UseParallelGC
+cd $FMW_HOME/utils/bsu/cache_dir
+unzip /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/p32052267_1036_Generic.zip
+unzip /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/p13845626_10360210119_Generic.zip
+ls -ltr 1YWL.jar patch-catalog_27373.xml README.html README.txt
+echo $FMW_HOME
+cd $FMW_HOME/utils/bsu
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+nohup bsu.sh -remove -patchlist=KYRS -prod_dir=$FMW_HOME/wlserver_10.3 -verbose &
+tailf nohup.out
+nohup bsu.sh -remove -patchlist=NA7A -prod_dir=$FMW_HOME/wlserver_10.3 -verbose &
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+nohup bsu.sh -install -patch_download_dir=$FMW_HOME/utils/bsu/cache_dir  -patchlist=1YWL -prod_dir=$FMW_HOME/wlserver_10.3 &
+nohup bsu.sh -install -patch_download_dir=$FMW_HOME/utils/bsu/cache_dir  -patchlist=HJT5 -prod_dir=$FMW_HOME/wlserver_10.3 &
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+
+---------------DO NOT RUN THIS PATCHING-----------------
+STEP 7:- Oracle Fusion Middleware 11.1.1.9 OHS - Web Tier Home PATCHING ON RUN AND PATCH FS 
+. /apps/fahdev/EBSapps.env run
+. /apps/FAHDEV/fs1/FMW_Home/SetWebtier.env
+export ORACLE_HOME=$FMW_HOME/webtier
+export PATH=$ORACLE_HOME/OPatch:$PATH
+echo $FMW_HOME
+opatch lspatches -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/31047338
+opatch apply -jre $ORACLE_HOME/jdk/jre
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/23716938
+opatch apply -jre $ORACLE_HOME/jdk/jre
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/31304503
+opatch apply -jre $ORACLE_HOME/jdk/jre
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/22290164
+opatch apply -jre $ORACLE_HOME/jdk/jre
+opatch lspatches -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+
+. /apps/fahdev/EBSapps.env patch
+. /apps/FAHDEV/fs2/FMW_Home/SetWebtier.env
+export ORACLE_HOME=$FMW_HOME/webtier
+export PATH=$ORACLE_HOME/OPatch:$PATH
+echo $FMW_HOME
+opatch lspatches -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/31047338
+opatch apply -jre $ORACLE_HOME/jdk/jre
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/23716938
+opatch apply -jre $ORACLE_HOME/jdk/jre
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/31304503
+opatch apply -jre $ORACLE_HOME/jdk/jre
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/22290164
+opatch apply -jre $ORACLE_HOME/jdk/jre
+opatch lspatches -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+---------------DO NOT RUN THIS PATCHING-----------------
+
+STEP 8:- Oracle Fusion Middleware (FMW) - oracle_common 11.1.1.9.0 PATCHING ON RUN AND PATCH FS 
+. /apps/fahdev/EBSapps.env run
+export ORACLE_HOME=/apps/FAHDEV/fs1/FMW_Home/oracle_common
+export PATH=$ORACLE_HOME/OPatch:$PATH
+echo $FMW_HOME
+opatch lspatches
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/24843064/oui
+opatch apply 
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/13544814
+opatch apply 
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/16089637
+opatch apply 
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/20141119
+opatch apply 
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/31985571/oui
+opatch apply
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/28708563
+opatch apply
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/27212806
+opatch apply
+opatch lspatches
+
+. /apps/fahdev/EBSapps.env patch
+export ORACLE_HOME=/apps/FAHDEV/fs2/FMW_Home/oracle_common
+export PATH=$ORACLE_HOME/OPatch:$PATH
+echo $FMW_HOME
+opatch lspatches
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/24843064/oui
+opatch apply
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/13544814
+opatch apply 
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/16089637
+opatch apply
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/20141119
+opatch apply
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/31985571/oui
+opatch apply
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/28708563
+opatch apply
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/OHS/27212806
+opatch apply
+opatch lspatches
+
+STEP 9:- Oracle Forms and Reports 10.1.2.3.0 HOME PATCHING ON RUN AND PATCH FS 
+INSTALLING LATEST OPATCH 
+. /apps/fahdev/EBSapps.env run
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS
+cp -pr p6880880_101000_Linux-x86-64.zip /apps/FAHDEV/fs1/EBSapps/10.1.2
+cd /apps/FAHDEV/fs1/EBSapps/10.1.2
+mv OPatch OPatch_old
+unzip p6880880_101000_Linux-x86-64.zip
+/apps/FAHDEV/fs1/EBSapps/10.1.2/OPatch/opatch version
+export ORACLE_HOME=/apps/FAHDEV/fs1/EBSapps/10.1.2
+export PATH=$ORACLE_HOME/OPatch:$PATH
+echo $FMW_HOME
+opatch lsinventory
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/25342269
+opatch apply 
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/26825525
+opatch apply 
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/27491934
+opatch apply 
+opatch lsinventory
+
+. /apps/fahdev/EBSapps.env patch
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS
+cp -pr p6880880_101000_Linux-x86-64.zip /apps/FAHDEV/fs1/EBSapps/10.1.2
+cd /apps/FAHDEV/fs1/EBSapps/10.1.2
+mv OPatch OPatch_old
+unzip p6880880_101000_Linux-x86-64.zip
+export ORACLE_HOME=/apps/FAHDEV/fs1/EBSapps/10.1.2
+export PATH=$ORACLE_HOME/OPatch:$PATH
+echo $FMW_HOME
+opatch lsinventory
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/25342269
+opatch apply
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/26825525
+opatch apply 
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/WLS/27491934
+opatch apply
+opatch lsinventory
+
+
+STEP 10:- JAVA PATCHING FOR RUN AND PATCH FS ON APP SERVER 
+. /apps/fahdev/EBSapps.env run
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/JAVA/JDK
+cp -pr jdk-7u291-linux-i586.tar.gz $COMMON_TOP/util
+cp -pr jdk-7u291-linux-x64.tar.gz $COMMON_TOP/util
+echo $COMMON_TOP/util
+java -version
+cd $COMMON_TOP/util/
+mv jdk64 jdk64_old
+mv jdk32 jdk32_old
+tar -zxvf jdk-7u291-linux-x64.tar.gz
+mv jdk1.7.0_291 jdk64
+tar -zxvf jdk-7u291-linux-i586.tar.gz
+mv jdk1.7.0_291 jdk32
+rm -rf *.tar.gz
+cp -pr jdk64_old/jre/lib/security/cacerts jdk64/jre/lib/security/
+cp -pr jdk32_old/jre/lib/security/cacerts jdk32/jre/lib/security/
+cp -pr jdk32 $ORACLE_HOME/
+cp -pr jdk64 $FMW_HOME/webtier/
+cd $ORACLE_HOME
+mv jdk jdk_`date +%d%m%y`
+mv jdk32 jdk
+cp -pr jdk_`date +%d%m%y`/jre/lib/security/cacerts jdk/jre/lib/security/
+cd $FMW_HOME/webtier
+mv jdk jdk_`date +%d%m%y`
+mv jdk64 jdk
+cp -pr jdk_`date +%d%m%y`/jre/lib/security/cacerts jdk/jre/lib/security/
+java -version
+
+. /apps/fahdev/EBSapps.env patch
+cd /bns/fahdev/patches/19CUPGRADE/EBSJAN2021PSU/JAVA/JDK
+cp -pr jdk-7u291-linux-i586.tar.gz $COMMON_TOP/util
+cp -pr jdk-7u291-linux-x64.tar.gz $COMMON_TOP/util
+echo $COMMON_TOP/util
+java -version
+cd $COMMON_TOP/util
+mv jdk64 jdk64_old
+mv jdk32 jdk32_old
+tar -zxvf jdk-7u291-linux-x64.tar.gz
+mv jdk1.7.0_291 jdk64
+tar -zxvf jdk-7u291-linux-i586.tar.gz
+mv jdk1.7.0_291 jdk32
+rm -rf *.tar.gz
+cp -pr jdk64_old/jre/lib/security/cacerts jdk64/jre/lib/security/
+cp -pr jdk32_old/jre/lib/security/cacerts jdk32/jre/lib/security/
+cp -pr jdk32 $ORACLE_HOME/
+cp -pr jdk64 $FMW_HOME/webtier/
+cd $ORACLE_HOME
+mv jdk jdk_`date +%d%m%y`
+mv jdk32 jdk
+cp -pr jdk_`date +%d%m%y`/jre/lib/security/cacerts jdk/jre/lib/security/
+cd $FMW_HOME/webtier
+mv jdk jdk_`date +%d%m%y`
+mv jdk64 jdk
+cp -pr jdk_`date +%d%m%y`/jre/lib/security/cacerts jdk/jre/lib/security/
+java -version
+
+STEP 11:- RUN ON DB SERVER TO SEE IF ALL THE PATCHES ARE APPLIED OR NOT
+ON THE DATABASE SERVER:- 
+select bug_number, 
+decode(bug_number,17020683, 'R12.2.3',
+17919161, 'R12.2.4',
+19676458, 'R12.2.5',
+21900901, 'R12.2.6',
+24690690, 'R12.2.7',
+26787767, 'R12.2.8',
+28840850, 'R12.2.9',
+30399999, 'R12.2.10',
+17909318, 'R12.ATG_PF.C.Delta.4',
+19245366, 'R12.ATG_PF.C.Delta.5',
+21900895, 'R12.ATG_PF.C.Delta.6',
+24690680, 'R12.ATG_PF.C.Delta.7',
+28840844, 'R12.ATG_PF.C.Delta.8',
+17023760, 'R12.AD.C.DELTA.3',
+17766337, 'R12.AD.C.DELTA.4',
+18283295, 'R12.AD.C.DELTA.5',
+19197270, 'R12.AD.C.DELTA.6',
+20745242, 'R12.AD.C.DELTA.7',
+21841299, 'R12.AD.C.DELTA.8',
+25178222, 'R12.AD.C.DELTA.9',
+25820806, 'R12.AD.C.DELTA.10',
+26834480, 'R12.AD.C.DELTA.11',
+30628681, 'R12.AD.C.DELTA.12',
+17893964, 'R12.TXK.C.DELTA.4',
+18288881, 'R12.TXK.C.DELTA.5',
+19330775, 'R12.TXK.C.DELTA.6',
+20784380, 'R12.TXK.C.DELTA.7',
+21830810, 'R12.TXK.C.DELTA.8',
+25180736, 'R12.TXK.C.DELTA.9',
+25828573, 'R12.TXK.C.DELTA.10',
+28840822, 'R12.TXK.C.DELTA.11',
+30735865, 'R12.TXK.C.DELTA.12',
+bug_number) ARU_RELEASE_NAME
+from apps.AD_BUGS b
+where b.BUG_NUMBER in ('17020683','17919161','19676458','21900901','24690690','26787767','28840850','17909318','19245366','21900895','24690680','28840844',
+'17023760','17766337','18283295','19197270','20745242','21841299','25178222','25820806','26834480','17893964','18288881','19330775',
+'20784380','21830810','25180736','25828573','28840822')
+order by ARU_RELEASE_NAME, BUG_NUMBER;
+
+
+STEP 12:- RUN DB ANALYSER FROM DB SERVER TO VALIDATE THE PREREQS
+cd ~
+. PFAHTRN_lvdbsi00171.env
+cd /u07/patches/19CUPGRADE/db19c_upgrade_analyzer/HAF
+sh ./run_analyzer.sh -Danalyzer="db19c_upgrade_analyzer.xml"
+
+
+cd $ORACLE_HOME/user_projects/domains/base_domain/config/fmwconfig/components/OHS/instances/ohs1/
+
+
+
+
+
+
+

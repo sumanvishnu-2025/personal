@@ -1,0 +1,125 @@
+mkdir -p /bns/$TWO_TASK/inbound/reference/reference
+chmod -R 775 /bns/$TWO_TASK/inbound/reference/reference 
+
+mkdir -p /bns/$TWO_TASK/outbound/agl/opics
+mkdir -p /bns/$TWO_TASK/inbound/opics/ytd
+mkdir -p /bns/$TWO_TASK/inbound/opics/data
+
+chmod -R 775 /bns/$TWO_TASK/outbound/agl/opics
+chmod -R 775 /bns/$TWO_TASK/inbound/opics/ytd
+chmod -R 775 /bns/$TWO_TASK/inbound/opics/data
+
+mkdir -p /bns/$TWO_TASK/Archive/OPIC
+mkdir -p /bns/$TWO_TASK/Archive/K2D
+mkdir -p /bns/$TWO_TASK/Archive/WSS
+mkdir -p /bns/$TWO_TASK/Archive/MGL
+mkdir -p /bns/$TWO_TASK/Archive/UBIX
+mkdir -p /bns/$TWO_TASK/Archive/COL
+mkdir -p /bns/$TWO_TASK/Archive/SIBUR
+mkdir -p /bns/$TWO_TASK/Archive/SIBUR/TEF
+mkdir -p /bns/$TWO_TASK/Archive/SIBUR/CES
+mkdir -p /bns/$TWO_TASK/Archive/SIBUR/MDI
+
+
+mkdir -p /bns/$TWO_TASK/outbound/opis
+mkdir -p /bns/$TWO_TASK/outbound/k2d
+mkdir -p /bns/$TWO_TASK/outbound/wss
+mkdir -p /bns/$TWO_TASK/outbound/reports
+mkdir -p /bns/$TWO_TASK/outbound/mgl
+mkdir -p /bns/$TWO_TASK/outbound/kafka
+mkdir -p /bns/$TWO_TASK/outbound/ubix
+mkdir -p /bns/$TWO_TASK/outbound/tardis
+mkdir -p /bns/$TWO_TASK/outbound/col
+mkdir -p /bns/$TWO_TASK/outbound/sibur
+mkdir -p /bns/$TWO_TASK/outbound/sibur/mdi
+mkdir -p /bns/$TWO_TASK/outbound/sibur/tef
+mkdir -p /bns/$TWO_TASK/outbound/sibur/ces
+
+
+
+PC_USER/PC_USER1
+
+AS ROOT ON THE SERVER 
+vi /etc/fstab
+
+sshfs#pfahist@lvappi02918.cloud.bns:/bns  /bnsist      fuse      user,_netdev,reconnect,uid=5556,gid=54324,idmap=user,allow_other  0   0
+sshfs#pfahgld@lvappi02918.cloud.bns:/bns  /bnsgld      fuse      user,_netdev,reconnect,uid=5556,gid=54324,idmap=user,allow_other  0   0
+
+AS ROOT USER
+mkdir bnsist
+chown -R pfahist:oinstall bnsist
+AS PFAHIST USER
+sshfs pfahist@lvappi02918.cloud.bns:/bns /bnsist
+
+AS PFAHIST DB USER:- 
+sqlplus / as sysdba
+
+create or replace directory BNS_OUTBOUND as '/bns/PFAHIST/outbound';
+grant read,write on directory BNS_OUTBOUND to system;
+create or replace directory BNS_INBOUND as '/bns/PFAHIST/inbound';
+grant read,write on directory BNS_INBOUND to system;
+
+select * from dba_directories where DIRECTORY_NAME IN ('BNS_INBOUND','BNS_OUTBOUND');
+
+
+
+SELECT directory_path||'/opics/data' FROM DBA_DIRECTORIES
+WHERE directory_name = 'BNS_INBOUND';
+
+SELECT directory_path||'/agl/opics' FROM DBA_DIRECTORIES
+WHERE directory_name = 'BNS_OUTBOUND';
+
+SQL> SELECT directory_path||'/opics/data' FROM DBA_DIRECTORIES
+WHERE directory_name = 'BNS_INBOUND';  2
+
+DIRECTORY_PATH||'/OPICS/DATA'
+--------------------------------------------------------------------------------
+/bns/PFAHIST/inbound/opics/data
+
+SQL> SELECT directory_path||'/agl/opics' FROM DBA_DIRECTORIES
+WHERE directory_name = 'BNS_OUTBOUND';  2
+
+DIRECTORY_PATH||'/AGL/OPICS'
+--------------------------------------------------------------------------------
+/bns/PFAHIST/outbound/agl/opics
+
+-----for ACL SETTINGS -------------
+UTL MAIL SETTING FOR FAH ENV's
+
+Email From Oracle PL/SQL (UTL_SMTP):- 
+
+STEP 1:- 
+CONN sys/password AS SYSDBA
+@$ORACLE_HOME/rdbms/admin/utlmail.sql
+@$ORACLE_HOME/rdbms/admin/prvtmail.plb
+
+STEP 2:- 
+CONN sys/password AS SYSDBA
+ALTER SYSTEM SET smtp_out_server='10.56.6.32' SCOPE=BOTH;
+-- Instance restart only necessary in 10gR1.
+SHUTDOWN IMMEDIATE
+STARTUP
+
+
+
+
+Send Emails 
+BEGIN
+  UTL_MAIL.send(sender     => 'me@domain.com',
+                recipients => 'person1@domain.com,person2@domain.com',
+                cc         => 'person3@domain.com',
+                bcc        => 'myboss@domain.com',
+                subject    => 'UTL_MAIL Test',
+                message    => 'If you get this message it worked!');
+END;
+/
+
+
+BEGIN
+  UTL_MAIL.send(sender     => 'me@scotibank.com',
+                recipients => 'suman.chander@scotiabank.com,swati.dhar@scotiabank.com',
+                subject    => 'UTL_MAIL Test',
+                message    => 'If you get this message it worked!');
+END;
+/
+

@@ -1,0 +1,21 @@
+STEPS :-
+
+cat /etc/ssh/sshd_config
+Match User opiusr
+    ChrootDirectory /ftpsharepoc/STAGE/BNS_Source/GBM/outbound
+    AllowTCPForwarding no
+    X11Forwarding no
+    ForceCommand internal-sftp
+Match User k2dusr
+    ChrootDirectory /ftpsharepoc/STAGE/BNS_Source/GBM/inbound
+    AllowTCPForwarding no
+    X11Forwarding no
+    ForceCommand internal-sftp
+
+systemctl restart sshd
+
+useradd 
+
+18339976278
+
+32425084

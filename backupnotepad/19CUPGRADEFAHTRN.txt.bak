@@ -1,0 +1,1213 @@
+select release_name from apps.fnd_product_groups;
+select banner from v$version where banner like 'Oracle%';
+select patch_level from apps.fnd_product_installations where patch_level like '%AD%';
+select patch_level from apps.fnd_product_installations where patch_level like '%TXK.C%';
+select patch_level from apps.fnd_product_installations where patch_level like '%AD.C%';
+select patch_level from apps.fnd_product_installations where patch_level like '%AD.C.DELTA%';
+FAHLUAT
+
+Oracle E-Business Suite Release 12 Critical Patch Update Knowledge Document (January 2021) (Doc ID 2737201.1)
+Oracle E-Business Suite Release 12.2: Consolidated List of Patches and Technology Bug Fixes (Doc ID 1594274.1)
+Database Patch Set Update Overlay Patches Required for Use with PSUs and Oracle E-Business Suite (Doc ID 1147107.1)
+Oracle Database - Overview of Database Patch Delivery Methods - 12.1.0.2 and older (Doc ID 1962125.1)
+
+
+STEP 1:- DATABASE PATCHING OF 12.1.2.0 TO LATEST LEVEL JAN 2021 PSU PATCHING
+
+cd /backup/patch/19CUPGRADE
+
+
+STEP 2:- OPATCH TO LATEST LEVEL 
+cp -pr p6880880_122010_Linux-x86-64.zip $ORACLE_HOME
+cd $ORACLE_HOME
+$ORACLE_HOME/OPatch/opatch version
+mv OPatch OPatch_old2
+unzip p6880880_122010_Linux-x86-64.zip
+$ORACLE_HOME/OPatch/opatch version
+
+STEP 3:- CHECKING LATEST ETCC 
+sqlplus / as sysdba
+shut immediate
+cd /backup/patch/19CUPGRADE
+cp -pr 17537119 p17537119_R12_GENERIC.zip ~
+cd ~/17537119 
+[oracle@lvdbsi00171 17537119]$ ./checkDBpatch.sh
+
+ +===============================================================+
+ |    Copyright (c) 2005, 2020 Oracle and/or its affiliates.     |
+ |                     All rights reserved.                      |
+ |             Oracle E-Business Suite Release 12.2              |
+ |          Database EBS Technology Codelevel Checker            |
+ +===============================================================+
+
+Validating context file: /opt/oracle/pfahtrn/12.1.0/appsutil/PFAHTRN_lvdbsi00171.xml
+
+Using context file from currently set database environment:
+/opt/oracle/pfahtrn/12.1.0/appsutil/PFAHTRN_lvdbsi00171.xml
+
+
+Starting Database EBS Technology Codelevel Checker, Version 120.83
+Tue Mar 16 16:02:20 EDT 2021
+Log file for this session : /home/oracle/17537119/log/checkDBpatch_4070.log
+
+Identifying database release.
+Database release set to 12.1.0.2.
+
+Connecting to database.
+
++-----------------------------------------------------------------------------+
+[WARNING] DB-ETCC: Could not connect to database, so unable to check:
+  - Whether database is in READ-WRITE mode.
+  - Existence of table needed to store DB-ETCC results.
+  - Enablement of database In-Memory option.
+    If this feature is enabled, additional fixes need to be verified.
+
+Resolve the database connectivity issue, and then rerun DB-ETCC.
++-----------------------------------------------------------------------------+
+
+Bugfix file ./db/onprem/txk_R1220_DB_base_bugs.xml : 120.0.12020000.58
+This file will be used for identifying missing bugfixes.
+
+Mapping file ./db/onprem/txk_R1220_DB_mappings.xml : 120.0.12020000.33
+This file will be used for mapping bugfixes to patches.
+
+Checking Bugfix XML file for 12.1.0.2_PSU
+
+Obtained list of bugfixes to be applied and the list to be rolled back.
+Now checking Database ORACLE_HOME.
+
+The opatch utility is version 12.2.0.1.24.
+DB-ETCC is compatible with this opatch version.
+
+Found patch records in the inventory.
+
+Checking Mapping XML file for 12.1.0.2.210119
+
+  Missing Bugfix: 18689530  ->  Patch 22098146
+  Missing Bugfix: 18793246  ->  Patch 18793246
+  Missing Bugfix: 18881811  ->  Patch 25599890
+  Missing Bugfix: 19472320  ->  Patch 19472320
+  Missing Bugfix: 20181016  ->  Patch 20181016
+  Missing Bugfix: 20887355  ->  Patch 20887355
+  Missing Bugfix: 21028698  ->  Patch 22098146
+  Missing Bugfix: 21322448  ->  Patch 21322448
+  Missing Bugfix: 21864513  ->  Patch 21864513
+  Missing Bugfix: 21904072  ->  Patch 21904072
+  Missing Bugfix: 22731026  ->  Patch 25599890
+  Missing Bugfix: 25906117  ->  Patch 25906117
+  Missing Bugfix: 31404014  ->  Patch 31404014
+
+Generating Patch Recommendation Summary.
+
+===============================================================================
+PATCH RECOMMENDATION SUMMARY
+===============================================================================
+The default patch recommendations to install these missing bugfixes are:
+-------------------------------------------------------------------------------
+Oracle Database Release 12.1.0.2 - InMemory status unknown (PATCHSET UPDATE 12.1.0.2.210119)
+-------------------------------------------------------------------------------
+  Patch 22098146
+    - Filename: p22098146_121020_Linux-x86-64.zip
+
+  Patch 18793246
+    - Filename: p18793246_121020_Generic.zip
+
+  Patch 25599890
+    - Filename: p25599890_121020_Generic.zip
+
+  Patch 19472320
+    - Filename: p19472320_121020_Linux-x86-64.zip
+
+  Patch 20181016
+    - Filename: p20181016_121020_Linux-x86-64.zip
+
+  Patch 20887355
+    - Filename: p20887355_121020_Generic.zip
+
+  Patch 21322448
+    - Filename: p21322448_121020_Linux-x86-64.zip
+
+  Patch 21864513
+    - Filename: p21864513_121020_Linux-x86-64.zip
+
+  Patch 21904072
+    - Filename: p21904072_121020_Linux-x86-64.zip
+
+  Patch 25906117
+    - Filename: p25906117_121020_Linux-x86-64.zip
+
+  Patch 31404014
+    - Filename: p31404014_121020_Linux-x86-64.zip
+
+
++-----------------------------------------------------------------------------+
+[WARNING] DB-ETCC: Could not connect to database, so unable to check:
+  - Whether database is in READ-WRITE mode.
+  - Existence of table needed to store DB-ETCC results.
+  - Enablement of database In-Memory option.
+    If this feature is enabled, additional fixes need to be verified.
+
+Resolve the database connectivity issue, and then rerun DB-ETCC.
++-----------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------+
+A consolidated zip file with the required patches for Database release
+12.1.0.2.210119 is available on My Oracle Support via:
+
+  Patch 32152042 [12.1.0.2.210119 version]
+    - EBS RELEASE 12.2 CONSOLIDATED DATABASE FIXES FOR JAN 2021
+
+Note: This zip does not include database Release Updates, bundles or PSUs.
++-----------------------------------------------------------------------------+
+
+See Doc ID 1147107.1 for any special instructions for these patches.
+Note: Footnotes in Doc ID 1594274.1 also apply to corresponding overlay patches.
+
+[WARNING] Database not available. DB-ETCC results cannot be stored.
+
+Finished checking fixes for Oracle Database: Tue Mar 16 16:02:33 EDT 2021
+
+Log file for this session: /home/oracle/17537119/log/checkDBpatch_4070.log
+
+===============================================================================
+
+STEP 4:- ROLLING BACK ALL THE PATCHES IN THE DATABASE 
+$ORACLE_HOME/OPatch/opatch lspatches
+$ORACLE_HOME/OPatch/opatch nrollback -id 32504404,18650065,25139545,23604553,31469752,15894842,30614876,8975044,25906117,20123899,25599890,26798411,25305405,21967332,21321429,21904072,21864513,22098146,18793246,20887355,20181016,19472320
+$ORACLE_HOME/OPatch/opatch lspatches
+$ORACLE_HOME/OPatch/opatch nrollback -id 30216977,22731026
+$ORACLE_HOME/OPatch/opatch lspatches
+$ORACLE_HOME/OPatch/opatch nrollback -id 31219939,31113348
+$ORACLE_HOME/OPatch/opatch lspatches
+$ORACLE_HOME/OPatch/opatch nrollback -id 25099339,19068380,30502041,30340202
+$ORACLE_HOME/OPatch/opatch lspatches
+$ORACLE_HOME/OPatch/opatch nrollback -id 19908836,24560906,23089357,22496904,20766180,19591608,20798891,22223463,21443504,21153266,20830911,18966843,19835133,20294666,20093776,19896336,19393542,19649152,19627012,19291380,19779059
+$ORACLE_HOME/OPatch/opatch lspatches
+
+STEP 5:- APPLYING THE DATABASE 12C JAN 2021 PSU 
+cd /backup/patch/19CUPGRADE/32126886/32126886/32119956OJVMPATCH
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/32126886/32126886/31985579DBPATCH
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+
+STEP 5:- APPLYING THE DATABASE 12C JAN 2021 EBS APPLICATION PATCHES
+cd /backup/patch/19CUPGRADE/EBSPATCHES/19472320/19472320
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/18793246/18793246
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/20181016/20181016 
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/20887355/20887355
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/22098146/22098146
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/21864513/21864513
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/21904072/21904072
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/21967332/21967332 
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/21321429/21321429
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/25599890/25599890
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/25906117/25906117
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/21322448/21322448
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/20123899/20123899
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/25139545/25139545
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/8975044/8975044
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/23604553/23604553
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/30614876/30614876
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/31404014/31404014
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/31742685/31742685
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/15894842/15894842
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/25305405/25305405
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/32237081/32237081
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /backup/patch/19CUPGRADE/EBSPATCHES/32238530/32238530
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+
+$ORACLE_HOME/OPatch/opatch lspatches
+[oracle@lvdbsi00171 17537119]$ $ORACLE_HOME/OPatch/opatch lspatches
+32238530;
+32237081;
+25305405;
+15894842;
+31742685;
+31404014;
+30614876;
+23604553;
+8975044;
+25139545;
+20123899;
+21322448;
+25906117;
+25599890;
+21321429;
+21967332;
+21904072;
+21864513;
+22098146;
+20887355;
+20181016;
+18793246;
+19472320;
+31985579;Database Patch Set Update : 12.1.0.2.210119 (31985579)
+32119956;Database PSU 12.1.0.2.210119,Oracle JavaVM Component (JAN2021)
+
+
+STEP 5:- APPLYING THE DATABASE 12C JAN 2021 PSU POST PATCHING 
+sqlplus / as sysdba
+startup
+exit
+cd $ORACLE_HOME/OPatch
+./datapatch -verbose
+[oracle@lvdbsi00171 OPatch]$ ./datapatch -verbose
+SQL Patching tool version 12.1.0.2.0 Production on Tue Mar 16 16:57:26 2021
+Copyright (c) 2012, 2016, Oracle.  All rights reserved.
+
+Log file for this invocation: /opt/oracle/pfahtrn/12.1.0/cfgtoollogs/sqlpatch/sqlpatch_14404_2021_03_16_16_57_26/sqlpatch_invocation.log
+
+Connecting to database...OK
+Bootstrapping registry and package to current versions...done
+Determining current state...done
+
+Current state of SQL patches:
+Patch 15894842 (INSERT IN TO STAT TABLE FAILS WITH ORA-00932: INCONSISTENT DATATYPES ):
+  Installed in the SQL registry only
+Patch 15894842 (INSERT IN TO STAT TABLE FAILS WITH ORA-00932: INCONSISTENT DATATYPES ):
+  Installed in the binary registry only
+Patch 18793246 ():
+  Installed in the binary registry and the SQL registry
+Patch 18966843 ():
+  Not installed in the binary or the SQL registry
+Patch 20123899 (INSERT IN TO STAT TABLE FAILS WITH ORA-932: INCONSISTENT DATATYPES):
+  Installed in the binary registry and the SQL registry
+Patch 20204035 ():
+  Not installed in the binary or the SQL registry
+Patch 20476776 ():
+  Not installed in the binary or the SQL registry
+Patch 20887355 ():
+  Installed in the binary registry and the SQL registry
+Patch 21321429 (STALE STATS ON SUMDELTA$ CAUSING PERFORMANCE ISSUE ):
+  Not installed in the binary or the SQL registry
+Patch 21321429 ():
+  Installed in the binary registry and the SQL registry
+Patch 22098146 ():
+  Installed in the binary registry and the SQL registry
+Patch 22731026 (XTTS12102: DRG-10602 AFTER MIGRATION FROM RDBMS 11.2.0 TO 12.1.0):
+  Not installed in the binary or the SQL registry
+Patch 23595848 ():
+  Not installed in the binary or the SQL registry
+Patch 23604553 (ORA-22308 WHEN EXECUTING DPLOAD.SQL => DBMSPUMP.SQL):
+  Installed in the binary registry and the SQL registry
+Patch 25139545 (TRACKING BUG TO INCLUDE DPLOAD.SQL FROM MAIN FOR FIXES ON 1120X AND 1210X):
+  Installed in the binary registry and the SQL registry
+Patch 25599890 (MERGE REQUEST ON TOP OF 12.1.0.2.0 FOR BUGS 18881811 22731026):
+  Installed in the binary registry and the SQL registry
+Patch 28682351 (MERGE REQUEST ON TOP OF DATABASE PSU 12.1.0.2.5 FOR BUGS 15894842 28507324):
+  Not installed in the binary or the SQL registry
+Patch 30502041 (Database PSU 12.1.0.2.200114, Oracle JavaVM Compon):
+  Not installed in the binary or the SQL registry
+Patch 30614876 (MERGE REQUEST ON TOP OF DATABASE PSU 12.1.0.2.171017 FOR BUGS 27265223 26742604):
+  Installed in the binary registry and the SQL registry
+Patch 30805558 (Database PSU 12.1.0.2.200414, Oracle JavaVM Component (APR2020)):
+  Not installed in the binary or the SQL registry
+Patch 31219939 (Database PSU 12.1.0.2.200714, Oracle JavaVM Component (JUL2020)):
+  Installed in the SQL registry only
+Patch 32119956 (Database PSU 12.1.0.2.210119,Oracle JavaVM Component (JAN2021)):
+  Installed in the binary registry only
+Bundle series PSU:
+  ID 210119 in the binary registry and ID 200714 in the SQL registry
+
+Adding patches to installation queue and performing prereq checks...
+Installation queue:
+  The following patches will be rolled back:
+    31219939 (Database PSU 12.1.0.2.200714, Oracle JavaVM Component (JUL2020))
+    15894842 (INSERT IN TO STAT TABLE FAILS WITH ORA-00932: INCONSISTENT DATATYPES )
+  The following patches will be applied:
+    32119956 (Database PSU 12.1.0.2.210119,Oracle JavaVM Component (JAN2021))
+    31985579 (DATABASE PATCH SET UPDATE 12.1.0.2.210119)
+    15894842 (INSERT IN TO STAT TABLE FAILS WITH ORA-00932: INCONSISTENT DATATYPES )
+
+Installing patches...
+Patch installation complete.  Total patches installed: 5
+
+Validating logfiles...
+Patch 31219939 rollback: SUCCESS
+  logfile: /opt/oracle/pfahtrn/12.1.0/cfgtoollogs/sqlpatch/31219939/23602978/31219939_rollback_PFAHTRN_2021Mar16_16_58_18.log (no errors)
+Patch 15894842 rollback: SUCCESS
+  logfile: /opt/oracle/pfahtrn/12.1.0/cfgtoollogs/sqlpatch/15894842/23612081/15894842_rollback_PFAHTRN_2021Mar16_17_02_03.log (no errors)
+Patch 32119956 apply: SUCCESS
+  logfile: /opt/oracle/pfahtrn/12.1.0/cfgtoollogs/sqlpatch/32119956/23939362/32119956_apply_PFAHTRN_2021Mar16_17_02_04.log (no errors)
+Patch 31985579 apply: SUCCESS
+  logfile: /opt/oracle/pfahtrn/12.1.0/cfgtoollogs/sqlpatch/31985579/24004970/31985579_apply_PFAHTRN_2021Mar16_17_02_05.log (no errors)
+Patch 15894842 apply: SUCCESS
+  logfile: /opt/oracle/pfahtrn/12.1.0/cfgtoollogs/sqlpatch/15894842/23763789/15894842_apply_PFAHTRN_2021Mar16_17_02_36.log (no errors)
+SQL Patching tool complete on Tue Mar 16 17:02:37 2021
+
+cd ~
+. FAHDEV_lvdbsi00134.env
+cd ~/17537119/
+./checkDBpatch.sh
+[oracle@lvdbsi00171 17537119]$ ./checkDBpatch.sh
+
+ +===============================================================+
+ |    Copyright (c) 2005, 2020 Oracle and/or its affiliates.     |
+ |                     All rights reserved.                      |
+ |             Oracle E-Business Suite Release 12.2              |
+ |          Database EBS Technology Codelevel Checker            |
+ +===============================================================+
+
+Validating context file: /opt/oracle/pfahtrn/12.1.0/appsutil/PFAHTRN_lvdbsi00171.xml
+
+Using context file from currently set database environment:
+/opt/oracle/pfahtrn/12.1.0/appsutil/PFAHTRN_lvdbsi00171.xml
+
+
+Starting Database EBS Technology Codelevel Checker, Version 120.83
+Tue Mar 16 17:10:51 EDT 2021
+Log file for this session : /home/oracle/17537119/log/checkDBpatch_23527.log
+
+Identifying database release.
+Database release set to 12.1.0.2.
+
+Connecting to database.
+Database connection successful.
+
+Database PFAHTRN is in READ WRITE mode.
+
+Identifying APPS and APPLSYS schema names.
+ - APPS schema : APPS
+ - APPLSYS schema : APPLSYS
+
+Checking for DB-ETCC results table.
+Table to store DB-ETCC results already exists in the database.
+
+Checking if InMemory option is enabled.
+InMemory option is not enabled in the database.
+
+Bugfix file ./db/onprem/txk_R1220_DB_base_bugs.xml : 120.0.12020000.58
+This file will be used for identifying missing bugfixes.
+
+Mapping file ./db/onprem/txk_R1220_DB_mappings.xml : 120.0.12020000.33
+This file will be used for mapping bugfixes to patches.
+
+Identified RDBMS DST version 18.
+
+Checking Bugfix XML file for 12.1.0.2_PSU
+
+Obtained list of bugfixes to be applied and the list to be rolled back.
+Now checking Database ORACLE_HOME.
+
+The opatch utility is version 12.2.0.1.24.
+DB-ETCC is compatible with this opatch version.
+
+Found patch records in the inventory.
+
+Checking Mapping XML file for 12.1.0.2.210119
+
+All the required one-off bugfixes are present in Database ORACLE_HOME.
+
+Stored Technology Codelevel Checker results in the database PFAHTRN successfully.
+
+Finished checking fixes for Oracle Database: Tue Mar 16 17:11:05 EDT 2021
+
+Log file for this session: /home/oracle/17537119/log/checkDBpatch_23527.log
+
+===============================================================================
+
+
+cd ~
+sqlplus / as sysdba
+@adgrants.sql apps
+
+sqlplus / as sysdba
+@?/rdbms/admin/utlrp.sql
+
+
+break on c1 skip 2
+set pages 999
+col c1 heading 'owner' format a15
+col c2 heading 'name' format a40
+col c3 heading 'type' format a15
+
+ttitle 'Invalid|Objects'
+
+select owner c1,object_type c3,object_name c2 from dba_objects where status != 'VALID'
+order by owner,object_type;
+
+Tue Mar 16                                                             page    1
+                                    Invalid
+                                    Objects
+
+owner           type            name
+--------------- --------------- ----------------------------------------
+APPS            JAVA CLASS      AuthenticateUser
+                JAVA CLASS      /1ee6f939_AuthenticateUser
+                JAVA SOURCE     AuthenticateUser
+                JAVA SOURCE     /1ee6f939_AuthenticateUser
+                PACKAGE BODY    XXBNS_LATAM_TEST
+                PACKAGE BODY    XXBNS_IRE_LOAD_VALUESETS_PKG
+                VIEW            XXBNS_GBM_SBL_TXN_LINE_V
+
+
+XXBNS           PROCEDURE       XXBNS_UPLOAD_VALUE_SETS_PROC
+
+
+
+8 rows selected.
+
+
+THIS COMPLETE TE DATABASE PATCHING FOR 12C DATABASE TO JAN 2021 PSU
+
+-----------APPLICATION SPECTIFIC PATCHING---------------
+
+Oracle E-Business Suite 12.2 Patching Technology Components Guide (Doc ID 1355068.1)
+Oracle E-Business Suite Release 12 Critical Patch Update Knowledge Document (January 2021) (Doc ID 2737201.1)
+
+[fahtrn@lvappi01810 EBSJAN2021PSU]$ pwd
+/bns/19cUpgrade/EBSJAN2021PSU
+[fahtrn@lvappi01810 EBSJAN2021PSU]$ ls -ltr
+total 739576
+-rw-r--r-- 1 fahtrn ofah 190494772 Mar 18 12:56 p30735865_R12.TXK.C_R12_GENERIC.zip
+-rw-r--r-- 1 fahtrn ofah  26155526 Mar 18 12:56 p32071646_12.2.0_R12_LINUX.zip
+-rw-r--r-- 1 fahtrn ofah   5319317 Mar 18 12:57 p30628681_R12.AD.C_R12_LINUX.zip
+-rw-r--r-- 1 fahtrn ofah    345398 Mar 18 12:57 p29662975_R12.EAM.C_R12_GENERIC.zip
+-rw-r--r-- 1 fahtrn ofah    398947 Mar 18 12:57 p26282050_R12.BNE.C_R12_GENERIC.zip
+-rw-r--r-- 1 fahtrn ofah      9316 Mar 18 12:57 p25229413_R12.PAY.C_R12_GENERIC.zip
+-rw-r--r-- 1 fahtrn ofah    250981 Mar 18 12:57 p25820377_R12.FND.C_R12_GENERIC.zip
+-rw-r--r-- 1 fahtrn ofah    373620 Mar 18 12:57 p30980446_R12.JTT.C_R12_GENERIC.zip
+-rw-r--r-- 1 fahtrn ofah    539734 Mar 18 12:57 p31206584_R12.FND.C_R12_GENERIC.zip
+-rw-r--r-- 1 fahtrn ofah  13201184 Mar 18 12:57 p31745931_R12.FWK.C_R12_GENERIC.zip
+-rw-r--r-- 1 fahtrn ofah 143475398 Mar 18 12:58 p32140644_170291_LINUX.zip
+-rw-r--r-- 1 fahtrn ofah 140784656 Mar 18 12:59 p32140644_170291_Linux-x86-64.zip
+-rw-r--r-- 1 fahtrn ofah  53509846 Mar 18 13:00 p32140648_170291_LINUX.zip
+-rw-r--r-- 1 fahtrn ofah  50270572 Mar 18 13:00 p32140648_170291_Linux-x86-64.zip
+-rw-r--r-- 1 fahtrn ofah 132161019 Mar 18 13:01 p32052267_1036_Generic.zip
+
+STEP 1:- WLS Oracle WebLogic Server 10.3.6.0 PATCHING ON RUN AND PATCH FS
+
+. /apps/fahtrn/EBSapps.env run
+cd $FMW_HOME/utils/bsu
+cp -pr bsu.sh bsu_org.sh
+cat bsu.sh |grep UseParallelGC
+vi bsu.sh
+cat bsu.sh |grep UseParallelGC
+cd $FMW_HOME/utils/bsu/cache_dir
+unzip /bns/19cUpgrade/EBSJAN2021PSU/WLS/p32052267_1036_Generic.zip
+unzip /bns/19CUPGRADE/OLDEBSPATCHES/WLS/p13845626_10360210119_Generic.zip .
+ls -ltr 1YWL.jar patch-catalog_27373.xml README.html README.txt
+echo $FMW_HOME
+cd $FMW_HOME/utils/bsu
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+nohup bsu.sh -remove -patchlist=KYRS -prod_dir=$FMW_HOME/wlserver_10.3 -verbose &
+nohup bsu.sh -remove -patchlist=NA7A -prod_dir=$FMW_HOME/wlserver_10.3 -verbose &
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+nohup bsu.sh -install -patch_download_dir=$FMW_HOME/utils/bsu/cache_dir  -patchlist=1YWL -prod_dir=$FMW_HOME/wlserver_10.3 &
+nohup bsu.sh -install -patch_download_dir=$FMW_HOME/utils/bsu/cache_dir  -patchlist=HJT5 -prod_dir=$FMW_HOME/wlserver_10.3 &
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+
+. /apps/fahtrn/EBSapps.env patch
+cd $FMW_HOME/utils/bsu
+cp -pr bsu.sh bsu_org.sh
+cat bsu.sh |grep UseParallelGC
+vi bsu.sh
+cat bsu.sh |grep UseParallelGC
+cd $FMW_HOME/utils/bsu/cache_dir
+unzip /bns/19cUpgrade/EBSJAN2021PSU/WLS/p32052267_1036_Generic.zip
+unzip /bns/19CUPGRADE/OLDEBSPATCHES/WLS/p13845626_10360210119_Generic.zip .
+ls -ltr 1YWL.jar patch-catalog_27373.xml README.html README.txt
+echo $FMW_HOME
+cd $FMW_HOME/utils/bsu
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+nohup bsu.sh -remove -patchlist=KYRS -prod_dir=$FMW_HOME/wlserver_10.3 -verbose &
+tailf nohup.out
+nohup bsu.sh -remove -patchlist=NA7A -prod_dir=$FMW_HOME/wlserver_10.3 -verbose &
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+nohup bsu.sh -install -patch_download_dir=$FMW_HOME/utils/bsu/cache_dir  -patchlist=1YWL -prod_dir=$FMW_HOME/wlserver_10.3 &
+nohup bsu.sh -install -patch_download_dir=$FMW_HOME/utils/bsu/cache_dir  -patchlist=HJT5 -prod_dir=$FMW_HOME/wlserver_10.3 &
+bsu.sh -prod_dir=$FMW_HOME/wlserver_10.3 -status=applied -verbose -view
+
+
+STEP 2:- Oracle Fusion Middleware 11.1.1.9 OHS - Web Tier Home PATCHING ON RUN AND PATCH FS 
+. /apps/fahtrn/EBSapps.env run
+export ORACLE_HOME=$FMW_HOME/webtier
+export PATH=$ORACLE_HOME/OPatch:$PATH
+echo $FMW_HOME
+cd /bns/19cUpgrade/EBSJAN2021PSU/OHS/31047338
+opatch lspatches -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+opatch lsinventory -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+opatch apply -jre $ORACLE_HOME/jdk/jre
+opatch lspatches -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+opatch lsinventory -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+
+. /apps/fahtrn/EBSapps.env patch
+export ORACLE_HOME=$FMW_HOME/webtier
+export PATH=$ORACLE_HOME/OPatch:$PATH
+echo $FMW_HOME
+cd /bns/19cUpgrade/EBSJAN2021PSU/OHS/31047338
+opatch lspatches -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+opatch lsinventory -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+opatch apply -jre $ORACLE_HOME/jdk/jre
+opatch lspatches -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+opatch lsinventory -jre $ORACLE_HOME/jdk/jre -oh $ORACLE_HOME
+
+
+STEP 3:- JAVA PATCHING FOR RUN AND PATCH FS ON APP SERVER 
+. /apps/fahtrn/EBSapps.env run
+cd /bns/19cUpgrade/EBSJAN2021PSU/JAVA/JDK
+cp -pr jdk-7u291-linux-i586.tar.gz $COMMON_TOP/util
+cp -pr jdk-7u291-linux-x64.tar.gz $COMMON_TOP/util
+echo $COMMON_TOP/util
+java -version
+cd $COMMON_TOP/util/
+mv jdk64 jdk64_old
+mv jdk32 jdk32_old
+tar -zxvf jdk-7u291-linux-x64.tar.gz
+mv jdk1.7.0_291 jdk64
+tar -zxvf jdk-7u291-linux-i586.tar.gz
+mv jdk1.7.0_291 jdk32
+cp -pr jdk64_old/jre/lib/security/cacerts jdk64/jre/lib/security/
+cp -pr jdk32_old/jre/lib/security/cacerts jdk32/jre/lib/security/
+cp -pr jdk32 $ORACLE_HOME/
+cp -pr jdk64 $FMW_HOME/webtier/
+cd $ORACLE_HOME
+mv jdk jdk_`date +%d%m%y`
+mv jdk32 jdk
+cp -pr jdk_`date +%d%m%y`/jre/lib/security/cacerts jdk/jre/lib/security/
+cd $FMW_HOME/webtier
+mv jdk jdk_`date +%d%m%y`
+mv jdk64 jdk
+cp -pr jdk_`date +%d%m%y`/jre/lib/security/cacerts jdk/jre/lib/security/
+java -version
+
+. /apps/fahtrn/EBSapps.env patch
+cd /bns/19cUpgrade/EBSJAN2021PSU/JAVA/JDK
+cp -pr jdk-7u291-linux-i586.tar.gz $COMMON_TOP/util
+cp -pr jdk-7u291-linux-x64.tar.gz $COMMON_TOP/util
+echo $COMMON_TOP/util
+java -version
+cd $COMMON_TOP/util
+mv jdk64 jdk64_old
+mv jdk32 jdk32_old
+tar -zxvf jdk-7u291-linux-x64.tar.gz
+mv jdk1.7.0_291 jdk64
+tar -zxvf jdk-7u291-linux-i586.tar.gz
+mv jdk1.7.0_291 jdk32
+cp -pr jdk64_old/jre/lib/security/cacerts jdk64/jre/lib/security/
+cp -pr jdk32_old/jre/lib/security/cacerts jdk32/jre/lib/security/
+cp -pr jdk32 $ORACLE_HOME/
+cp -pr jdk64 $FMW_HOME/webtier/
+cd $ORACLE_HOME
+mv jdk jdk_`date +%d%m%y`
+mv jdk32 jdk
+cp -pr jdk_`date +%d%m%y`/jre/lib/security/cacerts jdk/jre/lib/security/
+cd $FMW_HOME/webtier
+mv jdk jdk_`date +%d%m%y`
+mv jdk64 jdk
+cp -pr jdk_`date +%d%m%y`/jre/lib/security/cacerts jdk/jre/lib/security/
+java -version
+
+STEP 5:- JAVA PATCHING FOR RUN AND PATCH FS ON DB SERVER 
+cd /backup/patch/19CUPGRADE/JAVA
+cp -pr jre-7u291-linux-x64.tar.gz $ORACLE_HOME/appsutil
+echo $ORACLE_HOME
+$ORACLE_HOME/appsutil/jre/bin/java -version
+cd $ORACLE_HOME/appsutil
+tar -zxvf jre-7u291-linux-x64.tar.gz
+mv jre jre_`date +%d%m%y`
+mv jre1.7.0_291 jre
+$ORACLE_HOME/appsutil/jre/bin/java -version
+
+STEP 6:- AD DELTA PATCH  FOR RUN AND PATCH FS ON APP SERVER
+Applying the Latest AD and TXK Release Update Packs to Oracle E-Business Suite Release 12.2 (Doc ID 1617461.1)
+ON APP SERVER 
+. /apps/fahtrn/EBSapps.env run
+cd $AD_TOP/bin
+perl $AD_TOP/bin/admsi.pl -patch_top=/bns/19cUpgrade/EBSJAN2021PSU/R12AD/30628681 -appspass=FAHdev2017
+
+ON DB SERVER 
+cd .
+. PFAHTRN_lvdbsi00171.env 
+PRE REQ FOR R12.AD.C.DELTA.12 IS TO RUN adgrants.sql on DB SERVER 
+cd $ORACLE_HOME/appsutil/admin
+cp -pr adgrants.sql adgrants_`date +%d%m%y`.sql
+mv /tmp/adgrants.sql .( from the patch upload the adgrants.sql to /tmp on db server)
+sqlplus / as sysdba
+show parameter optimizer_adaptive_features
+show parameter _disable_actualization_for_grant
+col OWNER format a20
+col OBJECT_TYPE format a20
+col OBJECT_NAME format a20
+SELECT owner, object_type, object_name FROM all_objects WHERE status = 'INVALID';
+@?/rdbms/admin/utlrp.sql
+sqlplus / as sysdba
+@$ORACLE_HOME/appsutil/admin/adgrants.sql apps
+
+ON APP SERVER ( APPLY 30628681 and 30735865 on APP SERVER)
+. /apps/fahtrn/EBSapps.env run
+cd /bns/19cUpgrade/EBSJAN2021PSU/R12AD/
+cp -pr 30628681 30735865 $NE_BASE/EBSapps/patch/
+adop phase=prepare
+adop phase=apply patches=30628681 workers=16 
+adop phase=apply patches=30735865 workers=16 
+adop phase=finalize
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+adop phase=cleanup
+adop phase=fs_clone
+adop phase=prepare
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+
+STEP 7:- JAN 2021 PSU EBS FOR RUN AND PATCH FS ON APP SERVER
+
+Applying the Latest AD and TXK Release Update Packs to Oracle E-Business Suite Release 12.2 (Doc ID 1617461.1)
+ON APP SERVER 
+. /apps/fahtrn/EBSapps.env run
+cd $AD_TOP/bin
+perl $AD_TOP/bin/admsi.pl -patch_top=/bns/19cUpgrade/EBSJAN2021PSU/JAN2021PSU/32071646 -appspass=FAHdev2017
+
+ON DB SERVER 
+cd .
+. PFAHTRN_lvdbsi00171.env 
+PRE REQ FOR JAN 2021 PSU IS TO RUN adgrants.sql on DB SERVER 
+cd $ORACLE_HOME/appsutil/admin
+cp -pr adgrants.sql adgrants_`date +%d%m%y`.sql
+mv /tmp/adgrants.sql .( from the patch upload the adgrants.sql to /tmp on db server)
+sqlplus / as sysdba
+show parameter optimizer_adaptive_features
+show parameter _disable_actualization_for_grant
+col OWNER format a20
+col OBJECT_TYPE format a20
+col OBJECT_NAME format a20
+SELECT owner, object_type, object_name FROM all_objects WHERE status = 'INVALID';
+@?/rdbms/admin/utlrp.sql
+sqlplus / as sysdba
+@$ORACLE_HOME/appsutil/admin/adgrants.sql apps
+
+ON APP SERVER ( APPLY 32071646 on APP SERVER)
+. /apps/fahtrn/EBSapps.env run
+cd /bns/19cUpgrade/EBSJAN2021PSU/JAN2021PSU
+cp -pr 32071646 $NE_BASE/EBSapps/patch/
+adop phase=prepare
+adop phase=apply patches=32071646 workers=16 
+adop phase=finalize
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+adop phase=cleanup
+adop phase=fs_clone
+adop phase=prepare
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+
+STEP 7:- ADDITIONAL PATCHES FOR  EBS FOR RUN AND PATCH FS ON APP SERVER
+. /apps/fahtrn/EBSapps.env run
+cd /bns/19cUpgrade/EBSJAN2021PSU/ADDCPU
+cp -pr 29662975 26282050 25229413 25820377 30980446 31206584 31745931  $NE_BASE/EBSapps/patch/
+adop phase=prepare
+adop phase=apply patches=29662975,26282050,25229413,25820377,30980446,31206584,31745931 workers=16 
+adop phase=finalize
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+adop phase=cleanup
+adop phase=fs_clone
+adop phase=prepare
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+
+
+STEP 8:- Before the Database Installation CHECK FOR REQUIRED 19C UPGRADE RELATED PATCHES
+Need to run dbcheckup.sql and see all the results ..
+
+Patch 17020683 - Release 12.2.3
+Patch 26834480 - R12.AD.C.delta.11
+Patch 28840822 - R12.TXK.C.delta.11
+Patch 25452805
+Patch 26052406
+Patch 26521736 - 19c interoperability patch for Release 12.2
+Patch 30433124
+Patch 31088182
+Patch 31349591
+Patch 31800803
+Patch 30611319 - Apply only if using Integrated SOA Gateway (ISG). --- super patch 31764501
+Patch 19597008 - Included in 12.2.5.
+Patch 20251314 - Included in 12.2.5.
+Patch 29914546 - Apply only on Release 12.2.7.
+Patch 29914412 - Apply only on Release 12.2.6. --- super patch no 29604243
+Patch 26327394 - Apply only on Release 12.2.6. 
+Patch 28732161 - Apply on Release 12.2.6 or later versions.
+Patch 23560508 - Apply only on Release 12.2.5.
+Patch 26481190 - Apply only on Release 12.2.5.
+Patch 23588491 - Apply only on Release 12.2.4.
+Patch 23588492 - Apply only on Release 12.2.3.
+
+
+25452805	Patch 25452805: CP CONSOLIDATED BUG FOR 12.2
+26052406	Patch 26052406: BACK PORT FND/AD CORE SECURITY FIX PREREQ COMBO PATCH -1223
+26521736	Patch 26521736: INTEROPERABILITY PATCH FOR EBS 1223+ ON RDBMS 19C (19.3)
+30433124	Patch 30433124: TRACKING BUG TO MERGE THE PATCHES 30133143:R12.AME.C AND 30281732:R12.AME.C
+31088182	Patch 31088182: INVALID PACKAGE FND_LDAP_WRAPPER IN EBS 12.2.4
+31800803	Patch 31800803: TCH19C :: EBS 12.2 TXK ONE-OFF PATCHES CONSOLIDATION FOR DATABASE 19 ON DELTA 11
+31764501	Patch 31764501: ISG Consolidated Patch for 12.2 (20_3_5)
+29604243	Patch 29604243: FORWARD PORT 26269647: SIMPL: NEW FSG OVERWRITES PREVIOUS REPORT RESULT IF REPO
+26327394	Patch 26327394: 1OFF:12.2.6:TCH12201: MERGE 25924368 & 25720208 AND PROVIDE ONE-OFFS FOR 12.2.6
+28732161	Patch 28732161: 1OFF:16295141:REPOSITORY MANAGEMENT PAGE - LONG TIME TO OPEN
+
+
+. /apps/fahtrn/EBSapps.env run
+cd /bns/19CUPGRADE/EBS19CUPGRADE
+cp -pr 25452805 26052406 26327394 26521736 28732161 29604243 30433124 31088182 31764501 31800803 31349591 24690680 29914546 $NE_BASE/EBSapps/patch/
+adop phase=prepare
+adop phase=apply patches=25452805,26052406,26327394,26521736,28732161,29604243,30433124,31088182,31764501,31800803,31349591,24690680,29914546 workers=16 
+adop phase=finalize
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+adop phase=cleanup
+adop phase=fs_clone
+adop phase=prepare
+adop phase=cutover
+. /apps/fahtrn/EBSapps.env run
+
+STEP 8:- Before the Database Installation CHECK FOR REQUIRED 19C UPGRADE RELATED PATCHES
+[fahtrn@lvappi01810 17537119]$ ./checkMTpatch.sh
+
+ +===============================================================+
+ |    Copyright (c) 2005, 2020 Oracle and/or its affiliates.     |
+ |                     All rights reserved.                      |
+ |             Oracle E-Business Suite Release 12.2              |
+ |        Application Tier Technology Codelevel Checker         |
+ +===============================================================+
+
+Using context file from currently set applications environment:
+/apps/fahtrn/inst/fs1/inst/apps/PFAHTRN_lvappi01810/appl/admin/PFAHTRN_lvappi01810.xml
+
+Starting Application Tier Technology Codelevel Checker
+Version: 120.0.12020000.43.
+Sat Mar 27 22:47:29 EDT 2021
+Log file for this session: /home/fahtrn/17537119/log/checkMTpatch_25400.log
+
+Bugfix XML file version: 120.0.12020000.49
+This file will be used for identifying missing bugfixes.
+
+Mapping XML file version: 120.0.12020000.35
+This file will be used for mapping bugfixes to patches.
+
+Checking for prerequisite bugfixes in File Edition: run
+
+Enter the password for the APPS user:
+Connecting to database.
+Database connection successful.
+The installed AD.C.12 codelevel supports storing the results in the database.
+
+Checking for ETCC results table.
+Table to store results already exists in database.
+
+===============================================================================
+Oracle Forms and Reports
+===============================================================================
+Now examining product Oracle Forms and Reports.
+
+Oracle Home = /apps/fahtrn/fs1/EBSapps/10.1.2.
+Product version = 10.1.2.3.0.
+Checking required bugfixes for Oracle Forms and Reports 10.1.2.3.0.
+All required bugfixes are present for Oracle Forms and Reports.
+These results have been stored in the database.
+
+Checking required bugfixes for RSF within Forms 10.1.0.5.0.
+All required bugfixes are present for RSF within Forms.
+These results have been stored in the database.
+
+===============================================================================
+Oracle Fusion Middleware (FMW) - Web Tier
+===============================================================================
+Now examining product Oracle Fusion Middleware (FMW) - Web Tier.
+
+Oracle Home = /apps/fahtrn/fs1/FMW_Home/webtier.
+Product Version = 11.1.1.9.0
+Checking required bugfixes for FMW - Web Tier 11.1.1.9.0.
+  Missing Bugfix: 25205368  ->  Patch 31304503
+  Missing Bugfix: 23266217  ->  Patch 31304503
+  Missing Bugfix: 23115139  ->  Patch 31304503
+  Missing Bugfix: 26318200  ->  Patch 31304503
+  Missing Bugfix: 23140259  ->  Patch 31304503
+  Missing Bugfix: 25914276  ->  Patch 31304503
+  Missing Bugfix: 20856766  ->  Patch 31304503
+  Missing Bugfix: 26434300  ->  Patch 31304503
+  Missing Bugfix: 25879984  ->  Patch 31304503
+  Missing Bugfix: 19891090  ->  Patch 31304503
+  Missing Bugfix: 18604692  ->  Patch 31304503
+  Missing Bugfix: 29389063  ->  Patch 31304503
+  Missing Bugfix: 20273319  ->  Patch 31304503
+  Missing Bugfix: 25775213  ->  Patch 31304503
+  Missing Bugfix: 26245237  ->  Patch 31304503
+  Missing Bugfix: 18166013  ->  Patch 31304503
+  Missing Bugfix: 19718981  ->  Patch 31304503
+  Missing Bugfix: 21656630  ->  Patch 31304503
+  Missing Bugfix: 19697993  ->  Patch 31304503
+  Missing Bugfix: 23055182  ->  Patch 31304503
+  Missing Bugfix: 25760218  ->  Patch 31304503
+  Missing Bugfix: 20725343  ->  Patch 31304503
+  Missing Bugfix: 16354467  ->  Patch 31304503
+  Missing Bugfix: 22750215  ->  Patch 31304503
+  Missing Bugfix: 25635149  ->  Patch 31304503
+  Missing Bugfix: 25555252  ->  Patch 31304503
+  Missing Bugfix: 17983206  ->  Patch 31304503
+  Missing Bugfix: 21063322  ->  Patch 31304503
+  Missing Bugfix: 26243698  ->  Patch 31304503
+  Missing Bugfix: 23716938  ->  Patch 23716938
+  Missing Bugfix: 23716938  ->  Patch 23716938
+  Missing Bugfix: 25288078  ->  Patch 31304503
+  Missing Bugfix: 31285797  ->  Patch 31304503
+The above list shows missing bugfixes for FMW - Web Tier.
+These results have been stored in the database.
+
+Checking required bugfixes for RSF within FMW Web tier 11.1.0.7.0.
+  Missing Bugfix: 20004021  ->  Patch 22290164
+  Missing Bugfix: 20004087  ->  Patch 22290164
+  Missing Bugfix: 16872333  ->  Patch 22290164
+  Missing Bugfix: 19699191  ->  Patch 22290164
+  Missing Bugfix: 20558005  ->  Patch 22290164
+  Missing Bugfix: 20331945  ->  Patch 22290164
+The above list shows missing bugfixes for RSF within FMW Web tier.
+These results have been stored in the database.
+
+===============================================================================
+Oracle Fusion Middleware (FMW) - oracle_common
+===============================================================================
+Now examining product Oracle Fusion Middleware (FMW) - oracle_common.
+
+Oracle Home = /apps/fahtrn/fs1/FMW_Home/oracle_common.
+Product Version = 11.1.1.9.0
+Checking required bugfixes for FMW - oracle common 11.1.1.9.0.
+  Missing Bugfix: 24843064  ->  Patch 24843064
+  Missing Bugfix: 13544814  ->  Patch 13544814
+  Missing Bugfix: 16089637  ->  Patch 16089637
+  Missing Bugfix: 20141119  ->  Patch 20141119
+  Missing Bugfix: 24335626  ->  Patch 30368663
+  Missing Bugfix: 22998551  ->  Patch 30368663
+  Missing Bugfix: 22660018  ->  Patch 30368663
+  Missing Bugfix: 24913281  ->  Patch 30368663
+  Missing Bugfix: 20055551  ->  Patch 30368663
+  Missing Bugfix: 28371189  ->  Patch 28708563
+  Missing Bugfix: 26957170  ->  Patch 30368663
+  Missing Bugfix: 28368196  ->  Patch 30368663
+  Missing Bugfix: 30153175  ->  Patch 30368663
+  Missing Bugfix: 29702340  ->  Patch 30368663
+  Missing Bugfix: 29997425  ->  Patch 30368663
+The above list shows missing bugfixes for FMW - oracle common.
+These results have been stored in the database.
+
+===============================================================================
+Oracle WebLogic Server (WLS)
+===============================================================================
+Now examining product Oracle WebLogic Server (WLS).
+
+Oracle Home = /apps/fahtrn/fs1/FMW_Home/wlserver_10.3.
+Product Version = 10.3.6.0.210119
+
+Note that for Oracle WebLogic Server, patches rather than bugfixes are verified.
+
+Checking required patches for Oracle WebLogic Server (WLS) 10.3.6.0.210119.
+All required patches are present for Oracle WebLogic Server (WLS).
+These results have been stored in the database.
+
+===============================================================================
+
+Generating Patch Recommendation Summary.
+
+===============================================================================
+PATCH RECOMMENDATION SUMMARY
+===============================================================================
+One or more products have bugfixes missing.
+The default patch recommendations to install these missing bugfixes are:
+
+-------------------------------------------------------------------------------
+Oracle Fusion Middleware (FMW) - Web Tier 11.1.1.9.0
+-------------------------------------------------------------------------------
+  Patch 31304503 [IMPORTANT: Follow Note 2555355.1 before applying.]
+    - Filename: p31304503_111190_Linux-x86-64.zip
+
+  Patch 23716938
+    - Filename: p23716938_111190_Generic.zip
+
+
+-------------------------------------------------------------------------------
+RSF within FMW Web tier 11.1.0.7.0
+-------------------------------------------------------------------------------
+  Patch 22290164
+    - Filename: p22290164_111070_Linux-x86-64.zip
+
+
+-------------------------------------------------------------------------------
+Oracle Fusion Middleware (FMW) - oracle_common 11.1.1.9.0
+-------------------------------------------------------------------------------
+  Patch 24843064
+    - Filename: p24843064_111190_Generic.zip
+
+  Patch 13544814
+    - Filename: p13544814_111190_Generic.zip
+
+  Patch 16089637
+    - Filename: p16089637_111190_Generic.zip
+
+  Patch 20141119
+    - Filename: p20141119_111190_Generic.zip
+
+  Patch 30368663 --- super set 31985571 
+    - Filename: p30368663_111190_Generic.zip
+
+  Patch 28708563
+    - Filename: p28708563_111190_Generic.zip
+
+
+Apply the required patches and rerun this script.
+
++-----------------------------------------------------------------------------+
+A consolidated zip file with the required application tier patches is
+available on My Oracle Support via:
+
+  Patch 32152068
+    - ETCC: EBS RELEASE 12.2 CONSOLIDATED FMW FIXES FOR JAN 2021
+
++-----------------------------------------------------------------------------+
+
+See Doc ID 1594274.1 for any special instructions regarding these patches.
+Footnotes in Doc ID 1594274.1 also apply to corresponding overlay patches.
+
+Finished checking prerequisite patches for File Edition: run.
+Sat Mar 27 22:48:35 EDT 2021
+
+Log file for this session: /home/fahtrn/17537119/log/checkMTpatch_25400.log
+
+===============================================================================
+
+STEP 10:- Before the Database Installation PERFORM FINAL ADOP PATCHING STEPS
+
+Complete patching cycle and remove adop created editions
+As the owner of the source administration server, run any of the following commands not previously run. This will clean up the editions created by previous adop patching cycles. These commands also complete any open patching cycle.
+
+On the current run file system:
+$ adop phase=prepare
+$ adop phase=actualize_all
+$ adop phase=finalize finalize_mode=full
+$ adop phase=cutover
+On the new run file system:
+$ adop phase=cleanup cleanup_mode=full
+
+RUNNING HAF BEFORE STARTING THE 19C DATABASE UPGRADE ON DATABASE SERVER
+cd /backup/patch/db19cupg/HAF
+sh ./run_analyzer.sh -Danalyzer="db19c_upgrade_analyzer.xml"
+
+
+STEP 11:- INSTALLATION OF DATABASE HOME AS ROOT USER 
+vi /etc/sysctl.conf
+fs.file-max = 6815744
+kernel.sem = 250 32000 100 128
+kernel.shmmni = 4096
+kernel.shmall = 1073741824
+kernel.shmmax = 4398046511104
+kernel.panic_on_oops = 1
+net.core.rmem_default = 262144
+net.core.rmem_max = 4194304
+net.core.wmem_default = 262144
+net.core.wmem_max = 1048576
+net.ipv4.conf.all.rp_filter = 2
+net.ipv4.conf.default.rp_filter = 2
+fs.aio-max-nr = 1048576
+net.ipv4.ip_local_port_range = 9000 65500
+
+/sbin/sysctl -p
+
+vi /etc/security/limits.d/oracle-database-preinstall-19c.conf
+vi /etc/security/limits.conf
+oracle   soft   nofile    1024
+oracle   hard   nofile    65536
+oracle   soft   nproc    16384
+oracle   hard   nproc    16384
+oracle   soft   stack    10240
+oracle   hard   stack    32768
+oracle   hard   memlock    134217728
+oracle   soft   memlock    134217728
+
+yum install -y bc    
+yum install -y binutils
+yum install -y compat-libcap1
+yum install -y compat-libstdc++-33
+#yum install -y dtrace-modules
+#yum install -y dtrace-modules-headers
+#yum install -y dtrace-modules-provider-headers
+yum install -y dtrace-utils
+yum install -y elfutils-libelf
+yum install -y elfutils-libelf-devel
+yum install -y fontconfig-devel
+yum install -y glibc
+yum install -y glibc-devel
+yum install -y ksh
+yum install -y libaio
+yum install -y libaio-devel
+yum install -y libdtrace-ctf-devel
+yum install -y libXrender
+yum install -y libXrender-devel
+yum install -y libX11
+yum install -y libXau
+yum install -y libXi
+yum install -y libXtst
+yum install -y libgcc
+yum install -y librdmacm-devel
+yum install -y libstdc++
+yum install -y libstdc++-devel
+yum install -y libxcb
+yum install -y make
+yum install -y net-tools # Clusterware
+yum install -y nfs-utils # ACFS
+yum install -y python # ACFS
+yum install -y python-configshell # ACFS
+yum install -y python-rtslib # ACFS
+yum install -y python-six # ACFS
+yum install -y targetcli # ACFS
+yum install -y smartmontools
+yum install -y sysstat
+
+# Added by me.
+yum install -y unixODBC
+
+cat > /home/oracle/scripts/setEnv.sh <<EOF
+# Oracle Settings
+export TMP=/opt/oracle/pfahtrn/tmp
+export TMPDIR=\$TMP
+
+export ORACLE_HOSTNAME=ol7-19.localdomain
+export ORACLE_UNQNAME=cdb1
+export ORACLE_BASE=/u01/app/oracle
+export ORACLE_HOME=\$ORACLE_BASE/product/19.0.0/dbhome_1
+export ORA_INVENTORY=/u01/app/oraInventory
+export ORACLE_SID=cdb1
+export PDB_NAME=pdb1
+export DATA_DIR=/u02/oradata
+
+export PATH=/usr/sbin:/usr/local/bin:\$PATH
+export PATH=\$ORACLE_HOME/bin:\$PATH
+
+export LD_LIBRARY_PATH=\$ORACLE_HOME/lib:/lib:/usr/lib
+export CLASSPATH=\$ORACLE_HOME/jlib:\$ORACLE_HOME/rdbms/jlib
+EOF
+
+. /home/oracle/scripts/setEnv.sh 
+
+
+mkdir -p /opt/oracle/pfahtrn/temp/pfahtrn
+mkdir -p /opt/oracle/pfahtrn/19.3.0/appsutil/outbound/PFAHTRN_lvdbsi00171
+
+. /home/oracle/scripts/setEnv.sh
+
+. /opt/oracle/pfahtrn/12.1.0/PFAHTRN_lvdbsi00171.env
+perl $ORACLE_HOME/appsutil/bin/txkCfgUtlfileDir.pl -contextfile=/opt/oracle/pfahtrn/12.1.0/appsutil/PFAHTRN_lvdbsi00171.xml \
+-oraclehome=/opt/oracle/pfahtrn/12.1.0 -outdir=/opt/oracle/pfahtrn/tmp \
+-upgradedhome=/opt/oracle/pfahtrn/19.3.0 -mode=getUtlFileDir -servicetype=onpremise
+
+echo $CONTEXT_NAME
+context_name=PFAHTRN_lvdbsi00171
+
+
+create the oracle inventory under  
+mkdir /opt/oracle/oraInventory/logs
+
+
+RUN ADAPP UTIL FROM APP SERVER
+[fahtrn@lvappi01810 bin]$ perl $AD_TOP/bin/admkappsutil.pl
+Starting the generation of appsutil.zip
+Log file located at /apps/fahtrn/inst/fs1/inst/apps/PFAHTRN_lvappi01810/admin/log/MakeAppsUtil_03301536.log
+output located at /apps/fahtrn/inst/fs1/inst/apps/PFAHTRN_lvappi01810/admin/out/appsutil.zip
+cd /apps/fahtrn/inst/fs1/inst/apps/PFAHTRN_lvappi01810/admin/out
+scp -pr appsutil.zip oracle@lvdbsi00171.cloud.bns:/opt/oracle/pfahtrn/19.3.0
+
+in the db server
+cd /opt/oracle/pfahtrn/19.3.0
+unzip appsutil.zip
+cd appsutil/bin
+export ORACLE_HOME=/opt/oracle/pfahtrn/19.3.0
+cd /opt/oracle/pfahtrn/12.1.0/appsutil
+cp -pr jre-7u291-linux-x64.tar.gz /opt/oracle/pfahtrn/19.3.0/appsutil
+tar -xvf jre-7u291-linux-x64.tar.gz
+mv jre1.7.0_291 jre
+
+
+
+. /opt/oracle/pfahtrn/12.1.0/PFAHTRN_lvdbsi00171.env
+cd /opt/oracle/pfahtrn/12.1.0/appsutil
+ . ./txkSetCfgCDB.env dboraclehome=/opt/oracle/pfahtrn/12.1.0
+perl $ORACLE_HOME/appsutil/bin/txkPrePDBCreationTasks.pl -dboraclehome=$ORACLE_HOME -outdir=$ORACLE_HOME/appsutil/log
+Enter the full path of Database Context File: /opt/oracle/pfahtrn/12.1.0/appsutil/PFAHTRN_lvdbsi00171.xml
+Enter the APPS Password:
+
+
+STEP 1:- COPTY THE NETWORK FILES TO NEW ORACLE NETWORK LOCATION
+Modify the ORACLE_HOME and ifile paths in the listener.ora, tnsnames.ora and sqlnet.ora files.
+cd /opt/oracle/pfahtrn/12.1.0/network/admin/
+cp -pr PFAHTRN_lvdbsi00171 /opt/oracle/pfahtrn/19.3.0/network/admin/
+vi listener.ora
+vi sqlnet.ora
+vi tnsnames.ora
+vi listener_ifile.ora
+vi sqlnet_ifile.ora
+:%s/12.1.0/19.3.0/g
+
+STEP 2:- COPY THE INIT FILES FROM OLD DB HOME TO NEW DB HOME
+
+cp $ORACLE_HOME/dbs/init<SID>.ora $<NEW_ORACLE_HOME>/dbs
+$ cp $ORACLE_HOME/dbs/orapwd<file> $<NEW_ORACLE_HOME>/dbs
+
+cd /opt/oracle/pfahtrn/12.1.0/dbs
+cp -pr initPFAHTRN.ora spfilePFAHTRN.ora /opt/oracle/pfahtrn/19.3.0/dbs
+cp -pr initPFAHTRN_noaq.ora PFAHTRN_lvdbsi00171_ifile.ora PFAHTRN_charset.txt PFAHTRN_PDBDesc.xml hc_PFAHTRN.dat /opt/oracle/pfahtrn/19.3.0/dbs 
+
+Create the initialization parameter setup files
+
+export ORACLE_HOME=/opt/oracle/pfahtrn/12.1.0
+cd $ORACLE_HOME/appsutil
+$ . ./txkSetCfgCDB.env dboraclehome=/opt/oracle/pfahtrn/12.1.0
+$ export ORACLE_SID=PFAHTRN
+$ cd $ORACLE_HOME/appsutil/bin
+$ perl txkOnPremPrePDBCreationTasks.pl -dboraclehome=/opt/oracle/pfahtrn/12.1.0 \
+-outdir=/opt/oracle/pfahtrn/12.1.0/appsutil/log -appsuser=apps \
+-dbsid=PFAHTRN -skipdbshutdown=yes
+
+

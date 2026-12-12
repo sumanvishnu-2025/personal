@@ -1,0 +1,28 @@
+# Copyright (c) 1993-2009 Microsoft Corp.
+#
+# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.
+#
+# This file contains the mappings of IP addresses to host names. Each
+# entry should be kept on an individual line. The IP address should
+# be placed in the first column followed by the corresponding host name.
+# The IP address and the host name should be separated by at least one
+# space.
+#
+# Additionally, comments (such as these) may be inserted on individual
+# lines or following the machine name denoted by a '#' symbol.
+#
+# For example:
+#
+#      102.54.94.97     rhino.acme.com          # source server
+#       38.25.63.10     x.acme.com              # x client host
+
+# localhost name resolution is handled within DNS itself.
+#	127.0.0.1       localhost
+#	::1             localhost
+10.90.57.78 odiqat-gfrt.bns  odiqat-gfrt
+10.90.57.79 ofsaaqat-gfrt.bns ofsaaqat-gfrt
+#10.90.65.78 odiprd-gfrt.bns odiprd-gfrt 
+#10.90.65.79 ofsaaprd-gfrt.bns ofsaaprd-gfrt
+10.90.48.182 pfah-prod.bns pfah-prod
+10.90.57.47 pfah-qat.bns pfah-qat
+10.57.64.184 ofsaaprd-gfrt.bns ofsaaprd-gfrt

@@ -1,0 +1,45 @@
+UTL MAIL SETTING FOR FAH ENV's
+
+Email From Oracle PL/SQL (UTL_SMTP):- 
+
+STEP 1:- 
+CONN sys/password AS SYSDBA
+@$ORACLE_HOME/rdbms/admin/utlmail.sql
+@$ORACLE_HOME/rdbms/admin/prvtmail.plb
+
+STEP 2:- 
+CONN sys/password AS SYSDBA
+ALTER SYSTEM SET smtp_out_server='10.56.6.32' SCOPE=BOTH;
+-- Instance restart only necessary in 10gR1.
+SHUTDOWN IMMEDIATE
+STARTUP
+
+
+
+
+Send Emails 
+BEGIN
+  UTL_MAIL.send(sender     => 'me@domain.com',
+                recipients => 'person1@domain.com,person2@domain.com',
+                cc         => 'person3@domain.com',
+                bcc        => 'myboss@domain.com',
+                subject    => 'UTL_MAIL Test',
+                message    => 'If you get this message it worked!');
+END;
+/
+
+
+Send Emails with Attachments 
+BEGIN
+  UTL_MAIL.send_attach_varchar2 (
+    sender       => 'me@domain.com',
+    recipients   => 'person1@domain.com,person2@domain.com',
+    cc           => 'person3@domain.com',
+    bcc          => 'myboss@domain.com',
+    subject      => 'UTL_MAIL Test',
+    message      => 'If you get this message it worked!',
+    attachment   => 'The is the contents of the attachment.',
+    att_filename => 'my_attachment.txt'    
+  );
+END;
+/

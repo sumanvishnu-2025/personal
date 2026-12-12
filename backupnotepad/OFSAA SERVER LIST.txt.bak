@@ -1,0 +1,443 @@
+OFSAA SAN BOX:-
+-----------------------------------------	
+POC DB Server	
+lvdbsi00287.cloud.bns	
+fclvdbsi002871/Agile2020
+fclvdbsi002872/Agile2020
+fclvdbsi002873/Agile2020
+fclvdbsi002874/Agile2020
+fclvdbsi002875/Agile2020
+oracle/Spring2020 
+sys/Sdeg$786
+fsdfconf/ofsaa123
+fsdfatm/ofsaa123
+fsdfcustom/customham123
+ODI USERS
+SUPERVISOR/ofsaa1234
+all odi users/odi123
+HMRDEV_ODI_REPO/odi123
+
+POC Application server	
+lvappu00885.cloud.bns 	
+fclvappu008851/Agile2020
+fclvappu008852/Agile2020
+fclvappu008853/Agile2020
+fclvappu008854/Agile2020
+fclvappu008855/Agile2020
+ofsaa/ofsaa123
+ftpuser/ftpuser123
+dihuser/user123
+ofsaa weblogic/fmw4hamofsaa
+ofsaa nodemgr/nodemgr123
+odi weblogic/odi4hamofsaa
+odi nodemgr/nodemgr123
+http://lvappu00885.cloud.bns:7003/ofsasand/ 
+
+OFSAA DEV:-
+------------------------------------
+DEV DB Server	
+lvdbsi00287.cloud.bns	
+fclvdbsi002871/Agile2020
+fclvdbsi002872/Agile2020
+fclvdbsi002873/Agile2020
+fclvdbsi002874/Agile2020
+fclvdbsi002875/Agile2020
+oracle/Spring2020	
+sys/Sdeg$786
+fsdfconf/ofsaa123
+fsdfatm/ofsaa123
+fsdfatm_bkp/ofsaa123
+fsdfcustom/customham123
+ODI USERS
+SUPERVISOR/ofsaa1234
+all odi users/odi123
+HMRDEV_ODI_REPO/odi123
+
+DEV Application server	
+lvappi02602.cloud.bns	
+fclvappi026021/Agile2020
+fclvappi026022/Agile2020
+fclvappi026023/Agile2020
+fclvappi026024/Agile2020
+fclvappi026025/Agile2020
+ofsaa/latam123
+ftpuser/ftpuser123
+dihuser/user123
+ofsaa weblogic/fmw4hamofsaa
+ofsaa nodemgr/nodemgr123
+odi weblogic/odi4hamofsaa
+odi nodemgr/nodemgr123
+http://lvappi02602.cloud.bns:7003/ofsaadev/ 
+
+OFSAA HAMMER DEV:-
+------------------------------------
+OFSAA HAMMER DB Server  
+tocboahdbd01lv.testbns.bns
+oracle/1st58dfNR
+grid/2nd94kmZQ
+GRID SYS PASSWORD
+sys/E3rd78gbLZ
+ASMNMP/E3rd78gbLZ
+ORACLE SYS PASSWORD
+SYS/Sdeg*786
+SYSTEM/Sdeg*786
+PDBADMIN/Sdeg*786
+PDBADMIN12C/Sdeg$786 
+
+OFSAA HAMMER APP SERVER
+tocboahapd01lv.testbns.bns
+ofsaa/0RW43tl
+ftpuser/F507dr5
+dihuser/user123
+ofsaa weblogic/fmw4hamofsaa
+ofsaa nodemgr/nodemgr123
+odi weblogic/odi4hamofsaa
+odi nodemgr/nodemgr123
+fsdfconf/ofsaaham123
+fsdfatm/ofsaaham123
+fsdfcustom/customham123
+ODI USERS
+SUPERVISOR/odiham1234
+all odi users/odiham123
+HMRDEV_ODI_REPO/odiham123
+http://tocboahapd01lv.testbns.bns:7003/ofshmrdev/		
+
+
+
+OFSAA IST
+---------------------------------------
+IST DB Server	
+tocbfsdfdbi01lp.bns	
+oracle/0fsaa4BNS
+sys/Ist4ibm$
+fsdfconf/ofsaa123
+fsdfatm/ofsaa123
+fsdfcustom/fsdfcustom123
+OFSAAREAD/ofsaa123
+
+IST	Application Server	
+lvappi02875.cloud.bns	
+fclvappi028751/Agile2020
+fclvappi028752/Agile2020
+fclvappi028753/Agile2020
+fclvappi028754/Agile2020
+fclvappi028755/Agile2020
+ofsaa/ofsaa123
+ftpuser/ftpuser123
+dihuser/dih123
+http://lvappi02875.cloud.bns:7003/ofsaaist/	
+
+OFSAA GLD
+---------------------------------------
+GLD DB Server	
+tocbfsdfdbi01lp.bns	
+oracle/0fsaa4BNS
+sys/Ist4ibm$
+fsdfconf/ofsaa123
+fsdfatm/ofsaa123
+fsdfcustom/fsdfcustomgld
+ODI USERS
+SUPERVISOR/odi1234
+all odi users/odi123
+
+GOLD APP SERVER
+lvappu01029.cloud.bns
+ofsaa/O4saa5ld
+dihuser/user123
+ftpuser/F507se4/ftpuser123 
+weblogic/W3bL9g8c123
+nodemgr/N9d3mg4123
+http://lvappu01029.cloud.bns:7003/ofsaagld/ 
+
+
+
+OFSAA QAT
+---------------------------------------
+OFSAA QAT DB Server	
+tocbfsdfdbs01lp.bns	qat	db	10.90.192.236              
+tocbfsdfdbs02lp.bns	qat	db	10.90.192.241 
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid4/
+fcid5/
+oracle/0fsaa4BNS
+sys/Ist4ibm$
+fsdfconf/db4ofsaa
+fsdfatm/db4ofsaa
+fsdfcustom/F4S74ghk
+ODI USERS
+SUPERVISOR/odiham1234
+all odi users/odiham123
+QAT_ODI_REPO/odiham123
+
+
+OFSAA QAT APP SERVER
+tocbfsdfaps01lp.bns	qat	app + gpfs	10.90.192.242 
+tocbfsdfaps02lp.bns	qat	app + gpfs	10.90.192.243 
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid4/
+fcid5/
+ofsaa/qat4bns
+ftpuser/ftp4bns
+dihuser/dih4ofsaa
+ofsaa weblogic/fmw4ofsaa
+ofsaa nodemgr/nodemgr123
+odi weblogic/odi4ofsaa
+odi nodemgr/nodemgr123
+https://tocbfsdfaps01lp.bns:9443/ofsaaqat
+https://tocbfsdfaps02lp.bns:9443/ofsaaqat 
+https://ofsaaqat-gfrt.bns/ofsaaqat
+https://tocbfsdfaps01lp.bns:15443/oraclediagent
+https://tocbfsdfaps012p.bns:15443/oraclediagent
+https://odiqat-gfrt.bns/oraclediagent
+
+https://ofsaaprd-gfrt.bns/ofsaaprd
+https://odiprd-gfrt.bns/oraclediagent
+
+
+
+OFSAA PROD
+---------------------------------------
+OFSAA PROD DB Server	
+tocgfsdfdbp01lp.bns	prod	db	10.57.26.244
+tocgfsdfdbp02lp.bns	prod	db	10.57.26.249
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid4/
+fcid5/
+oracle/0fsaa4BNS
+sys/Only4ibm$
+fsdfconf/db4prdofsaa
+fsdfatm/db4prdofsaa
+fsdfcustom/A8B4r9k2
+ODI USERS
+SUPERVISOR/odi4prdbns
+all odi users/db4prdodi
+QAT_ODI_REPO/db4prdodi
+
+OFSAA PROD APP SERVER
+tocgfsdfapp01lp.bns	prod	app + gpfs	10.57.26.250
+tocgfsdfapp02lp.bns	prod	app + gpfs	10.57.26.251
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid4/Z!pgEHsA)A6FXr#g5
+fcid5/
+ofsaa/prd4bns
+ftpuser/prdftp4bns
+dihuser/dih4ofsaa
+ofsaa weblogic/ofsaafmw4prd
+ofsaa nodemgr/nodemgr123
+odi weblogic/ofsaaodi4prd
+odi nodemgr/nodemgr123
+https://tocgfsdfapp01lp.bns:9443/ofsaaqat
+https://tocgfsdfapp02lp.bns:9443/ofsaaqat 
+https://ofsaaprd-gfrt.bns/ofsaaprd
+https://tocgfsdfapp01lp.bns:15443/oraclediagent
+https://tocgfsdfapp02lp.bns:15443/oraclediagent
+https://odiprd-gfrt.bns/oraclediagent
+
+https://ofsaaprd-gfrt.bns/ofsaaprd
+https://odiprd-gfrt.bns/oraclediagent
+
+
+OFSAA DR
+---------------------------------------
+OFSAA DR DB Server	
+tocbfsdfdbp01lp.bns	prod	db	10.90.65.74
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid4/
+fcid5/
+oracle/
+sys/Only4ibm$
+fsdfconf/db4prdofsaa
+fsdfatm/db4prdofsaa
+fsdfcustom/
+ODI USERS
+SUPERVISOR/odi4prdbns
+all odi users/db4prdodi
+QAT_ODI_REPO/db4prdodi
+
+OFSAA DR APP SERVER
+tocbfsdfapp01lp.bns	prod	app + gpfs	10.90.65.79
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid4/
+fcid5/
+ofsaa/dr4bns
+ftpuser/prdftp4bns
+ofsaa weblogic/ofsaafmw4prd
+ofsaa nodemgr/nodemgr123
+odi weblogic/ofsaaodi4prd
+odi nodemgr/nodemgr123
+https://tocgfsdfapp01lp.bns:9443/ofsaaqat
+https://tocgfsdfapp02lp.bns:9443/ofsaaqat 
+https://ofsaaprd-gfrt.bns/ofsaaprd
+https://tocgfsdfapp01lp.bns:15443/oraclediagent
+https://tocgfsdfapp02lp.bns:15443/oraclediagent
+https://odiprod-gfrt.bns/oraclediagent
+
+https://ofsaaprd-gfrt.bns/ofsaaprd
+https://odiprd-gfrt.bns/oraclediagent
+
+ln -s /bns_gpfs/FTPSHARE ftpshare   
+adstrtal.sh mode=allnodes
+
+
+
+
+
+
+
+PROD DB SERVER
+tocgfsdfdbp01lp	prod	db	10.57.26.244
+tocgfsdfdbp02lp	prod	db	10.57.26.249
+
+DR DB SERVER
+tocbfsdfdbp01lp	prod	db	10.90.65.74
+PROD APPLICATION SERVER
+tocgfsdfapp01lp	prod	app + gpfs	10.57.26.250
+tocgfsdfapp02lp	prod	app + gpfs	10.57.26.251
+
+PROD DR SERVER
+tocbfsdfapp01lp	prod	app + gpfs	10.90.65.79
+
+
+https://ofsaaqat-gfrt.bns/ofsaaqat/
+https://odiqat-gfrt.bns/oraclediagent/
+
+
+ERWIN WINDOWS SERVER
+
+wvappi02556.testbns.bns
+fcwvappi025561/Spring2020
+fcwvappi025562/Spring2020
+fcwvappi025563/Spring2020
+fcwvappi025564/Spring2020
+fcwvappi025565/Spring2020
+erwinadmin/Erwin4Ofsaa
+erwinuser1/Sdeg*342
+
+cd /ofsaa/fic_home/ficweb
+cp -p ofsaaqat.ear ofsaaqat_orig.ear
+cp -p ofsaaqat.war ofsaaqat_orig.war
+rm -rf ofsaaqat.ear  ofsaaqat.war
+./ant.sh 
+ls -ltr ofsaaqat.ear  ofsaaqat.war
+mkdir -p /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsaaqat.ear
+cd /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsaaqat.ear
+rm -rf *
+cp -p /ofsaa/fic_home/ficweb/ofsaaqat.ear /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsaaqat.ear
+jar xvf ofsaaqat.ear
+rm -rf ofsaaqat.ear ofsaaqat.war ( METAINF SHOULD BE PRESENT)
+mkdir -p /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsaaqat.ear/ofsaaqat.war
+cd /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsaaqat.ear/ofsaaqat.war
+cp -p /ofsaa/fic_home/ficweb/ofsaaqat.war /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsaaqat.ear/ofsaaqat.war
+jar xvf ofsaaqat.war
+
+cd /ofsaa/fic_home/ficweb
+cp -p ofsasand.ear ofsasand_orig.ear
+cp -p ofsasand.war ofsasand_orig.war
+rm -rf ofsasand.ear  ofsasand.war
+./ant.sh 
+ls -ltr ofsasand.ear  ofsasand.war
+mkdir -p /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsasand.ear
+cd /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsasand.ear
+rm -rf *
+cp -p /ofsaa/fic_home/ficweb/ofsasand.ear /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsasand.ear
+jar xvf ofsasand.ear
+rm -rf ofsasand.ear ofsasand.war ( METAINF SHOULD BE PRESENT)
+mkdir -p /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsasand.ear/ofsasand.war
+cd /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsasand.ear/ofsasand.war
+cp -p /ofsaa/fic_home/ficweb/ofsasand.war /app/oracle/fmw/user_projects/domains/weblogic12c/applications/ofsasand.ear/ofsasand.war
+jar xvf ofsasand.war
+
+
+lvdbsi00168.cloud.bns (fclvdbsi001681 / Agile2021@
+
+COLD BACK STEPS:- 
+
+STEP 1:- TAKING THE DETAILS:- 
+----LOGIN AS SYSDBA--------
+----------you should only see only  details--------------
+select distinct(status), count(*) from v$datafile group by status;
+SQL> select distinct(status), count(*) from v$datafile group by status;
+
+STATUS    COUNT(*)
+------- ----------
+ONLINE          13
+SYSTEM           1
+
+
+SPOOL /opt/oracle/OFSSAPDBDETAIL.txt
+set linesize 150
+column name format a80
+column member format a80
+select file#, ts#, status, name from v$datafile;
+select * from v$recover_file;
+select * from v$logfile;
+select * from v$controlfile;
+clear columns
+spool off
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 POFSAA                         READ WRITE NO
+         4 OFSAA                          READ WRITE NO
+SQL> alter session set container=OFSAA;
+
+Session altered.
+
+SQL> shutdown immediate;
+Pluggable Database closed.
+SQL> startup mount;
+SP2-0714: invalid combination of STARTUP options
+SQL> alter pluggable database OFSAA mount;
+alter pluggable database OFSAA mount
+
+
+[oracle@lvdbsi00287 ~]$ sqlplus / as sysdba
+
+SQL*Plus: Release 12.1.0.2.0 Production on Thu Sep 10 14:53:22 2020
+
+Copyright (c) 1982, 2014, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle Database 12c Enterprise Edition Release 12.1.0.2.0 - 64bit Production
+With the Partitioning, OLAP, Advanced Analytics and Real Application Testing options
+
+SQL> show pdbs
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 POFSAA                         READ WRITE NO
+         4 OFSAA                          MOUNTED
+
+rman target=sys@OFSAA
+
+backup database format '/u07/ORABACK/cold_backup/%U' tag 'coldofsaadb09102020';
+list backup tag 'coldofsaadb09102020';
+Validate backupset <backupset number of cold backup>;
+Validate backupset 362;
+
+
+jdbc:oracle:thin:@172.26.126.125:1525/PFAHDEV
+jdbc:oracle:thin:@10.90.192.233:1525/PFAHQAT

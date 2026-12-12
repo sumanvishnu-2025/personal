@@ -1,0 +1,861 @@
+vgdisplay 
+lvdisplay
+lvextend -L+300G /dev/vg_app/Apps /dev/vg_app/lvol3
+resize2fs /dev/vg_app/Apps
+
+[root@lvappu00885 ~]# df -kh
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/rhel-lv_root          10G  299M  9.7G   3% /
+devtmpfs                          16G     0   16G   0% /dev
+tmpfs                             16G   12K   16G   1% /dev/shm
+tmpfs                             16G  329M   16G   3% /run
+tmpfs                             16G     0   16G   0% /sys/fs/cgroup
+/dev/mapper/rhel-lv_usr           20G  1.9G   19G  10% /usr
+/tmp                              16G  7.2M   16G   1% /tmp
+/dev/mapper/rhel-lv_home          15G  532M   15G   4% /home
+/dev/mapper/rhel-lv_var          6.0G  1.7G  4.4G  29% /var
+/dev/sda1                        497M  177M  321M  36% /boot
+/dev/mapper/rhel-lv_opt           10G  286M  9.8G   3% /opt
+/dev/mapper/rhel-lv_varlog       3.0G  167M  2.9G   6% /var/log
+/dev/mapper/rhel-lv_varlogaudit  3.0G  2.5G  572M  82% /var/log/audit
+/dev/mapper/vg_app-Apps          493G   73M  487G   1% /app
+/dev/mapper/vg_app-lvol0         493G   54G  434G  11% /ofsaa
+/dev/mapper/vg_app-lvol1         493G   73M  487G   1% /backup
+/dev/mapper/vg_app-lvol2         296G   91G  202G  32% /software
+[root@lvappu00885 ~]# umount -f /app
+[root@lvappu00885 ~]# e2fsck -f /dev/mapper/vg_app-Apps
+e2fsck 1.42.9 (28-Dec-2013)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/dev/mapper/vg_app-Apps: 11/32768000 files (0.0% non-contiguous), 2108358/131072000 blocks
+[root@lvappu00885 ~]# resize2fs /dev/mapper/vg_app-Apps 200G
+resize2fs 1.42.9 (28-Dec-2013)
+Resizing the filesystem on /dev/mapper/vg_app-Apps to 52428800 (4k) blocks.
+The filesystem on /dev/mapper/vg_app-Apps is now 52428800 blocks long.
+[root@lvappu00885 ~]# mount -t ext4 /dev/vg_app/Apps /app
+[root@lvappu00885 ~]# df -kh
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/rhel-lv_root          10G  299M  9.7G   3% /
+devtmpfs                          16G     0   16G   0% /dev
+tmpfs                             16G   12K   16G   1% /dev/shm
+tmpfs                             16G  329M   16G   3% /run
+tmpfs                             16G     0   16G   0% /sys/fs/cgroup
+/dev/mapper/rhel-lv_usr           20G  1.9G   19G  10% /usr
+/tmp                              16G  7.2M   16G   1% /tmp
+/dev/mapper/rhel-lv_home          15G  532M   15G   4% /home
+/dev/mapper/rhel-lv_var          6.0G  1.7G  4.4G  29% /var
+/dev/sda1                        497M  177M  321M  36% /boot
+/dev/mapper/rhel-lv_opt           10G  286M  9.8G   3% /opt
+/dev/mapper/rhel-lv_varlog       3.0G  167M  2.9G   6% /var/log
+/dev/mapper/rhel-lv_varlogaudit  3.0G  2.5G  574M  82% /var/log/audit
+/dev/mapper/vg_app-lvol0         493G   54G  434G  11% /ofsaa
+/dev/mapper/vg_app-lvol1         493G   73M  487G   1% /backup
+/dev/mapper/vg_app-lvol2         296G   91G  202G  32% /software
+/dev/mapper/vg_app-Apps          197G   61M  195G   1% /app
+[root@lvappu00885 ~]# lvcreate -L 200G vg_app
+  Logical volume "lvol3" created.
+[root@lvappu00885 ~]# lvdisplay vg_app
+  --- Logical volume ---
+  LV Path                /dev/vg_app/Apps
+  LV Name                Apps
+  VG Name                vg_app
+  LV UUID                QbCdru-wKAM-QXow-wKPZ-L3Wh-krhz-od5SLF
+  LV Write Access        read/write
+  LV Creation host, time lvappu00885, 2019-07-15 10:31:18 -0400
+  LV Status              available
+  # open                 1
+  LV Size                300.00 GiB
+  Current LE             76800
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:9
+
+  --- Logical volume ---
+  LV Path                /dev/vg_app/lvol0
+  LV Name                lvol0
+  VG Name                vg_app
+  LV UUID                RP2BUH-6NmK-8kxv-DB8E-kTG9-J2z1-1B3ecJ
+  LV Write Access        read/write
+  LV Creation host, time lvappu00885, 2019-07-15 11:06:05 -0400
+  LV Status              available
+  # open                 1
+  LV Size                500.00 GiB
+  Current LE             128000
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:10
+
+  --- Logical volume ---
+  LV Path                /dev/vg_app/lvol1
+  LV Name                lvol1
+  VG Name                vg_app
+  LV UUID                Vn7Ycg-6Tkf-Gv8X-MdqX-ZLnv-EMRy-cC2hua
+  LV Write Access        read/write
+  LV Creation host, time lvappu00885, 2019-07-15 11:15:40 -0400
+  LV Status              available
+  # open                 1
+  LV Size                500.00 GiB
+  Current LE             128000
+  Segments               2
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:11
+
+  --- Logical volume ---
+  LV Path                /dev/vg_app/lvol2
+  LV Name                lvol2
+  VG Name                vg_app
+  LV UUID                FDk2us-btIS-xi5p-ninN-Ht41-NGBK-a50npm
+  LV Write Access        read/write
+  LV Creation host, time lvappu00885, 2019-07-15 11:18:46 -0400
+  LV Status              available
+  # open                 1
+  LV Size                300.00 GiB
+  Current LE             76800
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:12
+
+  --- Logical volume ---
+  LV Path                /dev/vg_app/lvol3
+  LV Name                lvol3
+  VG Name                vg_app
+  LV UUID                nCDGzG-5VeB-1dQe-7REq-hXM2-JE7w-rICPX4
+  LV Write Access        read/write
+  LV Creation host, time lvappu00885, 2019-09-06 12:29:24 -0400
+  LV Status              available
+  # open                 0
+  LV Size                200.00 GiB
+  Current LE             51200
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:13
+[root@lvappu00885 ~]# mkfs -t ext4 -m 1 -v /dev/vg_app/lvol3
+mke2fs 1.42.9 (28-Dec-2013)
+fs_types for mke2fs.conf resolution: 'ext4'
+Filesystem label=
+OS type: Linux
+Block size=4096 (log=2)
+Fragment size=4096 (log=2)
+Stride=0 blocks, Stripe width=0 blocks
+13107200 inodes, 52428800 blocks
+524288 blocks (1.00%) reserved for the super user
+First data block=0
+Maximum filesystem blocks=2199912448
+1600 block groups
+32768 blocks per group, 32768 fragments per group
+8192 inodes per group
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208,
+        4096000, 7962624, 11239424, 20480000, 23887872
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (32768 blocks): done
+Writing superblocks and filesystem accounting information: done
+[root@lvappu00885 ~]# mkdir /app_odi
+[root@lvappu00885 ~]# mkdir /app_odi
+[root@lvappu00885 ~]# mount -t ext4 /dev/vg_app/lvol3 /app_odi
+[root@lvappu00885 ~]# df -kh
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/rhel-lv_root          10G  299M  9.7G   3% /
+devtmpfs                          16G     0   16G   0% /dev
+tmpfs                             16G   12K   16G   1% /dev/shm
+tmpfs                             16G  329M   16G   3% /run
+tmpfs                             16G     0   16G   0% /sys/fs/cgroup
+/dev/mapper/rhel-lv_usr           20G  1.9G   19G  10% /usr
+/tmp                              16G  7.2M   16G   1% /tmp
+/dev/mapper/rhel-lv_home          15G  532M   15G   4% /home
+/dev/mapper/rhel-lv_var          6.0G  1.7G  4.4G  29% /var
+/dev/sda1                        497M  177M  321M  36% /boot
+/dev/mapper/rhel-lv_opt           10G  286M  9.8G   3% /opt
+/dev/mapper/rhel-lv_varlog       3.0G  167M  2.9G   6% /var/log
+/dev/mapper/rhel-lv_varlogaudit  3.0G  2.5G  572M  82% /var/log/audit
+/dev/mapper/vg_app-lvol0         493G   54G  434G  11% /ofsaa
+/dev/mapper/vg_app-lvol1         493G   73M  487G   1% /backup
+/dev/mapper/vg_app-lvol2         296G   91G  202G  32% /software
+/dev/mapper/vg_app-Apps          197G   61M  195G   1% /app
+/dev/mapper/vg_app-lvol3         197G   61M  195G   1% /app_odi
+
+
+
+pvdisplay
+
+
+/dev/vg_app/Apps /apps        ext4     defaults        0       0
+tmpfs /dev/shm tmpfs defaults 0 0
+vgcreate vg_apps /dev/sdb /dev/sdc
+pvdisplay -m
+lvcreate -L 122880M -n Apps vg_apps
+mkdir /apps
+ls -l /apps/
+mkfs -t ext3 -m 1 -v /dev/mapper/vg_app-Apps
+mkfs -t ext3 -m 1 -v /dev/mapper/vg_apps-Apps
+mount -t ext3 /dev/vg_app/Apps /apps 
+
+/dev/mapper/vg_apps-Apps
+
+
+
+me == 15000/2000
+
+vgcreate vg_app /dev/sdb1 /dev/sbc1 ----completed already
+[root@lvappu00885 ~]# lvcreate -L 500G -n Apps vg_app
+  Logical volume "Apps" created.
+[root@lvappu00885 ~]# pvdisplay -m /dev/sdb1 /dev/sdc1
+  --- Physical volume ---
+  PV Name               /dev/sdb1
+  VG Name               vg_app
+  PV Size               <1000.00 GiB / not usable 3.00 MiB
+  Allocatable           yes
+  PE Size               4.00 MiB
+  Total PE              255999
+  Free PE               127999
+  Allocated PE          128000
+  PV UUID               7UZVz2-v5kq-m93x-EiaI-5OTs-AD0e-O2J9Rh
+
+  --- Physical Segments ---
+  Physical extent 0 to 127999:
+    Logical volume      /dev/vg_app/Apps
+    Logical extents     0 to 127999
+  Physical extent 128000 to 255998:
+    FREE
+
+  PV Name               /dev/sdc1
+  VG Name               vg_app
+  PV Size               <900.00 GiB / not usable 3.00 MiB
+  Allocatable           yes
+  PE Size               4.00 MiB
+  Total PE              230399
+  Free PE               230399
+  Allocated PE          0
+  PV UUID               P0ajiG-zHje-p1ZK-m4Zs-HsXf-IRdx-dxBWr5
+
+  --- Physical Segments ---
+  Physical extent 0 to 230398:
+    FREE
+
+[root@lvappu00885 ~]# mkfs -t ext4 -m 1 -v /dev/vg_app/Apps
+mke2fs 1.42.9 (28-Dec-2013)
+fs_types for mke2fs.conf resolution: 'ext4'
+Filesystem label=
+OS type: Linux
+Block size=4096 (log=2)
+Fragment size=4096 (log=2)
+Stride=0 blocks, Stripe width=0 blocks
+32768000 inodes, 131072000 blocks
+1310720 blocks (1.00%) reserved for the super user
+First data block=0
+Maximum filesystem blocks=2279604224
+4000 block groups
+32768 blocks per group, 32768 fragments per group
+8192 inodes per group
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208,
+        4096000, 7962624, 11239424, 20480000, 23887872, 71663616, 78675968,
+        102400000
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (32768 blocks): done
+Writing superblocks and filesystem accounting information: done
+[root@lvappu00885 ~]# mkdir /app
+[root@lvappu00885 ~]# mount -t ext4 /dev/vg_app/Apps /app
+[root@lvappu00885 ~]# df -kh
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/rhel-lv_root          10G   76M   10G   1% /
+devtmpfs                          16G     0   16G   0% /dev
+tmpfs                             16G   12K   16G   1% /dev/shm
+tmpfs                             16G  113M   16G   1% /run
+tmpfs                             16G     0   16G   0% /sys/fs/cgroup
+/dev/mapper/rhel-lv_usr           20G  1.3G   19G   7% /usr
+/tmp                              16G  358M   16G   3% /tmp
+/dev/mapper/rhel-lv_home          15G   33M   15G   1% /home
+/dev/mapper/rhel-lv_var          6.0G  1.5G  4.6G  24% /var
+/dev/sda1                        497M  177M  321M  36% /boot
+/dev/mapper/rhel-lv_opt           10G  278M  9.8G   3% /opt
+/dev/mapper/rhel-lv_varlog       3.0G  119M  2.9G   4% /var/log
+/dev/mapper/rhel-lv_varlogaudit  3.0G  275M  2.8G   9% /var/log/audit
+/dev/mapper/vg_app-Apps          493G   73M  487G   1% /app
+
+-----------------------------------------------------------------------------
+[root@lvappu00885 ~]# lvcreate -L 500G vg_app
+  Logical volume "lvol0" created.
+[root@lvappu00885 ~]# pvdisplay -m /dev/sdb1 /dev/sdc1
+  --- Physical volume ---
+  PV Name               /dev/sdb1
+  VG Name               vg_app
+  PV Size               <1000.00 GiB / not usable 3.00 MiB
+  Allocatable           yes
+  PE Size               4.00 MiB
+  Total PE              255999
+  Free PE               127999
+  Allocated PE          128000
+  PV UUID               7UZVz2-v5kq-m93x-EiaI-5OTs-AD0e-O2J9Rh
+
+  --- Physical Segments ---
+  Physical extent 0 to 127999:
+    Logical volume      /dev/vg_app/Apps
+    Logical extents     0 to 127999
+  Physical extent 128000 to 255998:
+    FREE
+
+  --- Physical volume ---
+  PV Name               /dev/sdc1
+  VG Name               vg_app
+  PV Size               <900.00 GiB / not usable 3.00 MiB
+  Allocatable           yes
+  PE Size               4.00 MiB
+  Total PE              230399
+  Free PE               102399
+  Allocated PE          128000
+  PV UUID               P0ajiG-zHje-p1ZK-m4Zs-HsXf-IRdx-dxBWr5
+
+  --- Physical Segments ---
+  Physical extent 0 to 127999:
+    Logical volume      /dev/vg_app/lvol0
+    Logical extents     0 to 127999
+  Physical extent 128000 to 230398:
+    FREE
+[root@lvappu00885 ~]# mkfs -t ext4 -m 1 -v /dev/vg_app/lvol0
+mke2fs 1.42.9 (28-Dec-2013)
+fs_types for mke2fs.conf resolution: 'ext4'
+Filesystem label=
+OS type: Linux
+Block size=4096 (log=2)
+Fragment size=4096 (log=2)
+Stride=0 blocks, Stripe width=0 blocks
+32768000 inodes, 131072000 blocks
+1310720 blocks (1.00%) reserved for the super user
+First data block=0
+Maximum filesystem blocks=2279604224
+4000 block groups
+32768 blocks per group, 32768 fragments per group
+8192 inodes per group
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208,
+        4096000, 7962624, 11239424, 20480000, 23887872, 71663616, 78675968,
+        102400000
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (32768 blocks): done
+Writing superblocks and filesystem accounting information: done
+[root@lvappu00885 ~]# mkdir /ofsaa
+[root@lvappu00885 ~]# mount -t ext4 /dev/vg_app/lvol0 /ofsaa
+[root@lvappu00885 ~]# df -kh
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/rhel-lv_root          10G   76M   10G   1% /
+devtmpfs                          16G     0   16G   0% /dev
+tmpfs                             16G   12K   16G   1% /dev/shm
+tmpfs                             16G  113M   16G   1% /run
+tmpfs                             16G     0   16G   0% /sys/fs/cgroup
+/dev/mapper/rhel-lv_usr           20G  1.3G   19G   7% /usr
+/tmp                              16G  358M   16G   3% /tmp
+/dev/mapper/rhel-lv_home          15G   33M   15G   1% /home
+/dev/mapper/rhel-lv_var          6.0G  1.5G  4.6G  24% /var
+/dev/sda1                        497M  177M  321M  36% /boot
+/dev/mapper/rhel-lv_opt           10G  278M  9.8G   3% /opt
+/dev/mapper/rhel-lv_varlog       3.0G  120M  2.9G   4% /var/log
+/dev/mapper/rhel-lv_varlogaudit  3.0G  275M  2.8G   9% /var/log/audit
+/dev/mapper/vg_app-Apps          493G   73M  487G   1% /app
+/dev/mapper/vg_app-lvol0         493G   73M  487G   1% /ofsaa
+
+----------------------------------------------------------------------
+
+[root@lvappu00885 ~]# lvcreate -L 500G vg_app
+  Logical volume "lvol1" created.
+[root@lvappu00885 ~]# pvdisplay -m /dev/sdb1 /dev/sdc1
+  --- Physical volume ---
+  PV Name               /dev/sdb1
+  VG Name               vg_app
+  PV Size               <1000.00 GiB / not usable 3.00 MiB
+  Allocatable           yes (but full)
+  PE Size               4.00 MiB
+  Total PE              255999
+  Free PE               0
+  Allocated PE          255999
+  PV UUID               7UZVz2-v5kq-m93x-EiaI-5OTs-AD0e-O2J9Rh
+
+  --- Physical Segments ---
+  Physical extent 0 to 127999:
+    Logical volume      /dev/vg_app/Apps
+    Logical extents     0 to 127999
+  Physical extent 128000 to 255998:
+    Logical volume      /dev/vg_app/lvol1
+    Logical extents     0 to 127998
+
+  --- Physical volume ---
+  PV Name               /dev/sdc1
+  VG Name               vg_app
+  PV Size               <900.00 GiB / not usable 3.00 MiB
+  Allocatable           yes
+  PE Size               4.00 MiB
+  Total PE              230399
+  Free PE               102398
+  Allocated PE          128001
+  PV UUID               P0ajiG-zHje-p1ZK-m4Zs-HsXf-IRdx-dxBWr5
+
+  --- Physical Segments ---
+  Physical extent 0 to 127999:
+    Logical volume      /dev/vg_app/lvol0
+    Logical extents     0 to 127999
+  Physical extent 128000 to 128000:
+    Logical volume      /dev/vg_app/lvol1
+    Logical extents     127999 to 127999
+  Physical extent 128001 to 230398:
+    FREE
+[root@lvappu00885 ~]# mkfs -t ext4 -m 1 -v /dev/vg_app/lvol1
+mke2fs 1.42.9 (28-Dec-2013)
+fs_types for mke2fs.conf resolution: 'ext4'
+Filesystem label=
+OS type: Linux
+Block size=4096 (log=2)
+Fragment size=4096 (log=2)
+Stride=0 blocks, Stripe width=0 blocks
+32768000 inodes, 131072000 blocks
+1310720 blocks (1.00%) reserved for the super user
+First data block=0
+Maximum filesystem blocks=2279604224
+4000 block groups
+32768 blocks per group, 32768 fragments per group
+8192 inodes per group
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208,
+        4096000, 7962624, 11239424, 20480000, 23887872, 71663616, 78675968,
+        102400000
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (32768 blocks): done
+Writing superblocks and filesystem accounting information: done
+
+[root@lvappu00885 ~]# mkdir /backup
+[root@lvappu00885 ~]# mount -t ext4 /dev/vg_app/lvol1 /backup
+[root@lvappu00885 ~]# df -kh
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/rhel-lv_root          10G   76M   10G   1% /
+devtmpfs                          16G     0   16G   0% /dev
+tmpfs                             16G   12K   16G   1% /dev/shm
+tmpfs                             16G  113M   16G   1% /run
+tmpfs                             16G     0   16G   0% /sys/fs/cgroup
+/dev/mapper/rhel-lv_usr           20G  1.3G   19G   7% /usr
+/tmp                              16G  358M   16G   3% /tmp
+/dev/mapper/rhel-lv_home          15G   33M   15G   1% /home
+/dev/mapper/rhel-lv_var          6.0G  1.5G  4.6G  24% /var
+/dev/sda1                        497M  177M  321M  36% /boot
+/dev/mapper/rhel-lv_opt           10G  278M  9.8G   3% /opt
+/dev/mapper/rhel-lv_varlog       3.0G  120M  2.9G   4% /var/log
+/dev/mapper/rhel-lv_varlogaudit  3.0G  275M  2.8G   9% /var/log/audit
+/dev/mapper/vg_app-Apps          493G   73M  487G   1% /app
+/dev/mapper/vg_app-lvol0         493G   73M  487G   1% /ofsaa
+/dev/mapper/vg_app-lvol1         493G   73M  487G   1% /backup
+
+----------------------------------------------------------------------
+
+[root@lvappu00885 ~]# lvcreate -L 300G vg_app
+  Logical volume "lvol2" created.
+[root@lvappu00885 ~]# pvdisplay -m /dev/sdb1 /dev/sdc1
+  --- Physical volume ---
+  PV Name               /dev/sdb1
+  VG Name               vg_app
+  PV Size               <1000.00 GiB / not usable 3.00 MiB
+  Allocatable           yes (but full)
+  PE Size               4.00 MiB
+  Total PE              255999
+  Free PE               0
+  Allocated PE          255999
+  PV UUID               7UZVz2-v5kq-m93x-EiaI-5OTs-AD0e-O2J9Rh
+
+  --- Physical Segments ---
+  Physical extent 0 to 127999:
+    Logical volume      /dev/vg_app/Apps
+    Logical extents     0 to 127999
+  Physical extent 128000 to 255998:
+    Logical volume      /dev/vg_app/lvol1
+    Logical extents     0 to 127998
+
+  --- Physical volume ---
+  PV Name               /dev/sdc1
+  VG Name               vg_app
+  PV Size               <900.00 GiB / not usable 3.00 MiB
+  Allocatable           yes
+  PE Size               4.00 MiB
+  Total PE              230399
+  Free PE               25598
+  Allocated PE          204801
+  PV UUID               P0ajiG-zHje-p1ZK-m4Zs-HsXf-IRdx-dxBWr5
+
+  --- Physical Segments ---
+  Physical extent 0 to 127999:
+    Logical volume      /dev/vg_app/lvol0
+    Logical extents     0 to 127999
+  Physical extent 128000 to 128000:
+    Logical volume      /dev/vg_app/lvol1
+    Logical extents     127999 to 127999
+  Physical extent 128001 to 204800:
+    Logical volume      /dev/vg_app/lvol2
+    Logical extents     0 to 76799
+  Physical extent 204801 to 230398:
+    FREE
+
+[root@lvappu00885 ~]# mkfs -t ext4 -m 1 -v /dev/vg_app/lvol2
+mke2fs 1.42.9 (28-Dec-2013)
+fs_types for mke2fs.conf resolution: 'ext4'
+Filesystem label=
+OS type: Linux
+Block size=4096 (log=2)
+Fragment size=4096 (log=2)
+Stride=0 blocks, Stripe width=0 blocks
+19660800 inodes, 78643200 blocks
+786432 blocks (1.00%) reserved for the super user
+First data block=0
+Maximum filesystem blocks=2227175424
+2400 block groups
+32768 blocks per group, 32768 fragments per group
+8192 inodes per group
+Superblock backups stored on blocks:
+        32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208,
+        4096000, 7962624, 11239424, 20480000, 23887872, 71663616
+
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (32768 blocks): done
+Writing superblocks and filesystem accounting information: done
+
+[root@lvappu00885 ~]# mkdir /software
+[root@lvappu00885 ~]# mount -t ext4 /dev/vg_app/lvol2 /software
+[root@lvappu00885 ~]# df -kh
+Filesystem                       Size  Used Avail Use% Mounted on
+/dev/mapper/rhel-lv_root          10G   76M   10G   1% /
+devtmpfs                          16G     0   16G   0% /dev
+tmpfs                             16G   12K   16G   1% /dev/shm
+tmpfs                             16G  113M   16G   1% /run
+tmpfs                             16G     0   16G   0% /sys/fs/cgroup
+/dev/mapper/rhel-lv_usr           20G  1.3G   19G   7% /usr
+/tmp                              16G  358M   16G   3% /tmp
+/dev/mapper/rhel-lv_home          15G   33M   15G   1% /home
+/dev/mapper/rhel-lv_var          6.0G  1.5G  4.6G  24% /var
+/dev/sda1                        497M  177M  321M  36% /boot
+/dev/mapper/rhel-lv_opt           10G  278M  9.8G   3% /opt
+/dev/mapper/rhel-lv_varlog       3.0G  120M  2.9G   4% /var/log
+/dev/mapper/rhel-lv_varlogaudit  3.0G  275M  2.8G   9% /var/log/audit
+/dev/mapper/vg_app-Apps          493G   73M  487G   1% /app
+/dev/mapper/vg_app-lvol0         493G   73M  487G   1% /ofsaa
+/dev/mapper/vg_app-lvol1         493G   73M  487G   1% /backup
+/dev/mapper/vg_app-lvol2         296G   65M  293G   1% /software
+
+------------------- fsatab changes-------------
+[root@lvappu00885 ofsaa]# cat /etc/fstab
+# HEADER: This file was autogenerated at 2018-07-13 15:53:13 -0400
+# HEADER: by puppet.  While it can still be managed manually, it
+# HEADER: is definitely not recommended.
+
+#
+# /etc/fstab
+# Created by anaconda on Fri Jul 13 19:38:13 2018
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk'
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info
+#
+/dev/mapper/rhel-lv_root        /       xfs     defaults        0       0
+UUID=994248b3-3791-4153-8bf7-038f52b7e91f       /boot   xfs     defaults        0       0
+/dev/mapper/rhel-lv_home        /home   xfs     nodev   0       0
+/dev/mapper/rhel-lv_opt /opt    xfs     defaults        0       0
+#/tmp   /tmp    tmpfs   nodev,nosuid,noexec     0       0
+/dev/mapper/rhel-lv_usr /usr    xfs     defaults        0       0
+/dev/mapper/rhel-lv_var /var    xfs     defaults        0       0
+/dev/mapper/rhel-lv_varlog      /var/log        xfs     defaults        0       0
+/dev/mapper/rhel-lv_varlogaudit /var/log/audit  xfs     defaults        0       0
+/dev/mapper/rhel-swap   swap    swap    defaults        0       0
+UUID=49abb685-eb45-4e20-a586-e6b794866b7c       swap    swap    defaults        0       0
+/tmp    /var/tmp        none    bind    0       0
+#tmpfs /dev/shm tmpfs noexec,nodev,nosuid 0 0
+/tmp   /tmp    tmpfs defaults 0       0
+tmpfs  /dev/shm        tmpfs defaults 0       0
+/dev/mapper/vg_app-Apps  /app        ext4     defaults        0       0
+/dev/mapper/vg_app-lvol0 /ofsaa      ext4     defaults        0       0
+/dev/mapper/vg_app-lvol1 /backup     ext4     defaults        0       0
+/dev/mapper/vg_app-lvol1 /software   ext4     defaults        0       0
+#<volume>  /var  <fstype>  nodev 0 0
+#<volume>  /var/log  <fstype> nodev 0 0
+#<volume>  /var/log/audit  <fstype> nodev 0 0
+#<volume> /home <fstype>  nodev 0 0
+
+----------------------changing persmission of all newly created mount points----------------------
+[root@lvappu00885 /]# chown -R ofsaa:ofsaa app software ofsaa backup
+[root@lvappu00885 /]# chmod -R 775 app software ofsaa backup
+
+
+
+
+
+
+
+
+
+[root@lvappi02546 ~]# vgdisplay
+  --- Volume group ---
+  VG Name               rhel
+  System ID
+  Format                lvm2
+  Metadata Areas        1
+  Metadata Sequence No  10
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                9
+  Open LV               8
+  Max PV                0
+  Cur PV                1
+  Act PV                1
+  VG Size               <98.51 GiB
+  PE Size               4.00 MiB
+  Total PE              25218
+  Alloc PE / Size       21760 / 85.00 GiB
+  Free  PE / Size       3458 / <13.51 GiB
+  VG UUID               AbmbWI-ndWL-4wqR-6n6u-RMIV-eKOf-gpDvqE
+
+  --- Volume group ---
+  VG Name               vg_app
+  System ID
+  Format                lvm2
+  Metadata Areas        1
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                1
+  Act PV                1
+  VG Size               <500.00 GiB
+  PE Size               4.00 MiB
+  Total PE              127999
+  Alloc PE / Size       30720 / 120.00 GiB
+  Free  PE / Size       97279 / <380.00 GiB
+  VG UUID               FuSkpO-qr1m-eWDe-4Pif-wtDl-Aot7-AnQLen
+[root@lvappi02546 ~]# vgdisplay vg_app
+  --- Volume group ---
+  VG Name               vg_app
+  System ID
+  Format                lvm2
+  Metadata Areas        1
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                1
+  Act PV                1
+  VG Size               <500.00 GiB
+  PE Size               4.00 MiB
+  Total PE              127999
+  Alloc PE / Size       30720 / 120.00 GiB
+  Free  PE / Size       97279 / <380.00 GiB
+  VG UUID               FuSkpO-qr1m-eWDe-4Pif-wtDl-Aot7-AnQLen
+[root@lvappi02546 ~]# lvdisplay
+  --- Logical volume ---
+  LV Path                /dev/rhel/swap
+  LV Name                swap
+  VG Name                rhel
+  LV UUID                xPn6Jc-iZWs-JfLx-QctQ-WDC1-D9AB-9akfxr
+  LV Write Access        read/write
+  LV Creation host, time localhost, 2018-07-13 15:38:05 -0400
+  LV Status              available
+  # open                 2
+  LV Size                16.00 GiB
+  Current LE             4096
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:1
+
+  --- Logical volume ---
+  LV Path                /dev/rhel/lv_opt
+  LV Name                lv_opt
+  VG Name                rhel
+  LV UUID                ujDBr6-S7xK-tEYy-XxW0-XwRz-QwFl-BtxfPw
+  LV Write Access        read/write
+  LV Creation host, time localhost, 2018-07-13 15:38:05 -0400
+  LV Status              available
+  # open                 1
+  LV Size                10.00 GiB
+  Current LE             2560
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:4
+
+  --- Logical volume ---
+  LV Path                /dev/rhel/lv_home
+  LV Name                lv_home
+  VG Name                rhel
+  LV UUID                TBpSN0-Ic70-fho4-JFlQ-Th3R-dYAU-MlSP29
+  LV Write Access        read/write
+  LV Creation host, time localhost, 2018-07-13 15:38:06 -0400
+  LV Status              available
+  # open                 1
+  LV Size                15.00 GiB
+  Current LE             3840
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:5
+
+  --- Logical volume ---
+  LV Path                /dev/rhel/lv_tmp
+  LV Name                lv_tmp
+  VG Name                rhel
+  LV UUID                Rlmhem-WPeP-c4WJ-5EoO-zte9-C0Ex-PXRgeX
+  LV Write Access        read/write
+  LV Creation host, time localhost, 2018-07-13 15:38:06 -0400
+  LV Status              available
+  # open                 0
+  LV Size                5.00 GiB
+  Current LE             1280
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:6
+
+  --- Logical volume ---
+  LV Path                /dev/rhel/lv_varlogaudit
+  LV Name                lv_varlogaudit
+  VG Name                rhel
+  LV UUID                6SggjU-Qemr-nbn4-6H01-vds5-IF6n-Z8ytyL
+  LV Write Access        read/write
+  LV Creation host, time localhost, 2018-07-13 15:38:07 -0400
+  LV Status              available
+  # open                 1
+  LV Size                3.00 GiB
+  Current LE             768
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:7
+
+  --- Logical volume ---
+  LV Path                /dev/rhel/lv_varlog
+  LV Name                lv_varlog
+  VG Name                rhel
+  LV UUID                X0PLLb-7cHc-ARjh-UGau-QWzl-9wxm-hwEw0S
+  LV Write Access        read/write
+  LV Creation host, time localhost, 2018-07-13 15:38:08 -0400
+  LV Status              available
+  # open                 1
+  LV Size                3.00 GiB
+  Current LE             768
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:8
+
+  --- Logical volume ---
+  LV Path                /dev/rhel/lv_var
+  LV Name                lv_var
+  VG Name                rhel
+  LV UUID                I1ZRfk-x09R-w2Q6-n1yF-mBIh-vhTh-0CbH1G
+  LV Write Access        read/write
+  LV Creation host, time localhost, 2018-07-13 15:38:08 -0400
+  LV Status              available
+  # open                 1
+  LV Size                3.00 GiB
+  Current LE             768
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:9
+
+  --- Logical volume ---
+  LV Path                /dev/rhel/lv_usr
+  LV Name                lv_usr
+  VG Name                rhel
+  LV UUID                5hJu3z-TN3Y-cK3E-w552-JcNh-oQyf-CmajI9
+  LV Write Access        read/write
+  LV Creation host, time localhost, 2018-07-13 15:38:09 -0400
+  LV Status              available
+  # open                 1
+  LV Size                20.00 GiB
+  Current LE             5120
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:2
+
+  --- Logical volume ---
+  LV Path                /dev/rhel/lv_root
+  LV Name                lv_root
+  VG Name                rhel
+  LV UUID                WC0QGd-Apu1-cbQs-DYck-meYM-fzXJ-We0nbZ
+  LV Write Access        read/write
+  LV Creation host, time localhost, 2018-07-13 15:38:09 -0400
+  LV Status              available
+  # open                 1
+  LV Size                10.00 GiB
+  Current LE             2560
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:0
+
+  --- Logical volume ---
+  LV Path                /dev/vg_app/Apps
+  LV Name                Apps
+  VG Name                vg_app
+  LV UUID                RZY93R-4gha-kyoC-w4VD-n16W-qNS8-ISkXkF
+  LV Write Access        read/write
+  LV Creation host, time lvappi02546, 2019-02-11 15:08:02 -0500
+  LV Status              available
+  # open                 1
+  LV Size                120.00 GiB
+  Current LE             30720
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:3
+
+[root@lvappi02546 ~]# lvdisplay /dev/vg_app/Apps
+  --- Logical volume ---
+  LV Path                /dev/vg_app/Apps
+  LV Name                Apps
+  VG Name                vg_app
+  LV UUID                RZY93R-4gha-kyoC-w4VD-n16W-qNS8-ISkXkF
+  LV Write Access        read/write
+  LV Creation host, time lvappi02546, 2019-02-11 15:08:02 -0500
+  LV Status              available
+  # open                 1
+  LV Size                120.00 GiB
+  Current LE             30720
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     8192
+  Block device           253:3
+
+

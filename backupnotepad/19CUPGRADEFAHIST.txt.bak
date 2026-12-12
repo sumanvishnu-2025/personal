@@ -1,0 +1,378 @@
+APPLICATION SERVER PATCHING
+
+STEP 1:- COPY THE PATCHES FROM SOURCE TO TARGET 
+lvappi01505:fahdev:/bns/fahdev/APPS_BKP>cd /bns/fahdev/patches/
+scp -pr 19CUPGRADE fahist@lvappi01809.cloud.bns:/bns/fahist/patches
+lvappi01505:fahdev:/bns/fahdev/APPS_BKP> cd ~
+scp -pr 17537119 p17537119_R12_GENERIC.zip fahist@lvappi01809.cloud.bns:/home/fahist
+lvdbsi00134.cloud.bns:oracle:/opt/oracle>scp -pr p17537119_R12_GENERIC.zip 17537119 oracle@lvdbsi00170.cloud.bns:/opt/oracle
+lvdbsi00134.cloud.bns:oracle:/bns/fahdev>cd /u07/patches/
+lvdbsi00134.cloud.bns:oracle:/u07/patches>scp -pr 19CUPGRADE oracle@lvdbsi00170.cloud.bns:/u07/patches
+
+STEP 2:- OPATCH TO LATEST LEVEL
+cd ~
+. fahist_lvdbsi00170.env
+$ORACLE_HOME/OPatch/opatch version
+$ORACLE_HOME/OPatch/opatch lspatches
+cd /u07/patches/19CUPGRADE
+cp -pr p6880880_122010_Linux-x86-64.zip $ORACLE_HOME
+cd $ORACLE_HOME
+mv OPatch OPatch_old
+unzip p6880880_122010_Linux-x86-64.zip
+rm -rf p6880880_122010_Linux-x86-64.zip
+$ORACLE_HOME/OPatch/opatch version
+$ORACLE_HOME/OPatch/opatch lspatches
+
+STEP 3:- CHECKING LATEST ETCC
+cd ~/17537119
+./checkDBpatch.sh
+
+ +===============================================================+
+ |    Copyright (c) 2005, 2020 Oracle and/or its affiliates.     |
+ |                     All rights reserved.                      |
+ |             Oracle E-Business Suite Release 12.2              |
+ |          Database EBS Technology Codelevel Checker            |
+ +===============================================================+
+
+Validating context file: /opt/oracle/product/fahist/12.1.0/appsutil/fahist_lvdbsi00170.xml
+
+Using context file from currently set database environment:
+/opt/oracle/product/fahist/12.1.0/appsutil/fahist_lvdbsi00170.xml
+
+
+Starting Database EBS Technology Codelevel Checker, Version 120.83
+Sat Apr 24 15:42:30 EDT 2021
+Log file for this session : /opt/oracle/17537119/log/checkDBpatch_3764.log
+
+Identifying database release.
+Database release set to 12.1.0.2.
+
+Connecting to database.
+Database connection successful.
+
+Database FAHIST is in READ WRITE mode.
+
+Identifying APPS and APPLSYS schema names.
+ - APPS schema : APPS
+ - APPLSYS schema : APPLSYS
+
+Checking for DB-ETCC results table.
+Table to store DB-ETCC results already exists in the database.
+
+Checking if InMemory option is enabled.
+InMemory option is not enabled in the database.
+
+Bugfix file ./db/onprem/txk_R1220_DB_base_bugs.xml : 120.0.12020000.58
+This file will be used for identifying missing bugfixes.
+
+Mapping file ./db/onprem/txk_R1220_DB_mappings.xml : 120.0.12020000.33
+This file will be used for mapping bugfixes to patches.
+
+Identified RDBMS DST version 18.
+
+Checking Bugfix XML file for 12.1.0.2_PSU
+
+Obtained list of bugfixes to be applied and the list to be rolled back.
+Now checking Database ORACLE_HOME.
+
+The opatch utility is version 12.2.0.1.24.
+DB-ETCC is compatible with this opatch version.
+
+Found patch records in the inventory.
+
+Checking Mapping XML file for 12.1.0.2.200414
+
+Patch mapping not available.
+Patch mapping data is not available for 12.1.0.2.200414
+Refer to Doc ID 1147107.1 for the required overlay patches for PSUs and Oracle E-Business Suite
+
+Some required one-off bugfixes are missing from the Database ORACLE_HOME.
+The missing bugfixes are:
+21322448
+22331786
+31404014
+31985579
+
+** Refer to MOS Doc ID "1147107.1:Database Patch Set Update Overlay Patches Required for Use with PSUs and Oracle E-Business Suite" to find the corresponding overlay patch that delivers the bug fix. **
+
+Apply the missing bugfixes and then rerun the script.
+
+Stored Technology Codelevel Checker results in the database FAHIST successfully.
+
+Finished checking fixes for Oracle Database: Sat Apr 24 15:42:41 EDT 2021
+
+Log file for this session: /opt/oracle/17537119/log/checkDBpatch_3764.log
+
+===============================================================================
+
+STEP 4:- ROLLING BACK ALL THE PATCHES IN THE DATABASE
+cd ~
+. fahist_lvdbsi00170.env
+sqlplus / as sysdba
+shut immediate
+exit
+$ORACLE_HOME/OPatch/opatch lspatches
+$ORACLE_HOME/OPatch/opatch nrollback -id 22747454,30614876,30973258,23604553,25099339,8975044,30216977,19068380,26798411,25139545,28682351,20123899,25305405,25906117,25599890,21321429,21967332,21904072,21864513,22098146,20887355,20181016,18793246,19472320,30700212,30805558
+$ORACLE_HOME/OPatch/opatch lspatches
+
+STEP 5:- APPLYING THE DATABASE 12C JAN 2021 PSU
+cd /u07/patches/19CUPGRADE/JAN2021PSU/32126886/32126886/31985579DBPATCH
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/JAN2021PSU/32126886/32126886/32119956OJVMPATCH
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+
+STEP 6:- APPLYING THE DATABASE 12C JAN 2021 EBS APPLICATION PATCHES
+cd /u07/patches/19CUPGRADE/EBSPATCHES/19472320/19472320
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/18793246/18793246
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/20181016/20181016 
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/20887355/20887355
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/22098146/22098146
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/21864513/21864513
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/21904072/21904072
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/21967332/21967332 
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/21321429/21321429
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/25599890/25599890
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/25906117/25906117
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/21322448/21322448
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/20123899/20123899
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/25139545/25139545
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/8975044/8975044
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/23604553/23604553
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/30614876/30614876
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/31404014/31404014
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/31742685/31742685
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/15894842/15894842
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/25305405/25305405
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/32237081/32237081
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+cd /u07/patches/19CUPGRADE/EBSPATCHES/32238530/32238530
+$ORACLE_HOME/OPatch/opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+$ORACLE_HOME/OPatch/opatch apply
+$ORACLE_HOME/OPatch/opatch lspatches
+
+[oracle@lvdbsi00170 32238530]$ $ORACLE_HOME/OPatch/opatch lspatches
+32238530;
+32237081;
+25305405;
+15894842;
+31742685;
+31404014;
+30614876;
+23604553;
+8975044;
+25139545;
+20123899;
+21322448;
+25906117;
+25599890;
+21321429;
+21967332;
+21904072;
+21864513;
+22098146;
+20887355;
+20181016;
+18793246;
+19472320;
+32119956;Database PSU 12.1.0.2.210119,Oracle JavaVM Component (JAN2021)
+31985579;Database Patch Set Update : 12.1.0.2.210119 (31985579)
+
+STEP 7:- APPLYING THE DATABASE 12C JAN 2021 PSU POST PATCHING 
+sqlplus / as sysdba
+startup
+exit
+cd $ORACLE_HOME/OPatch
+./datapatch -verbose
+
+STEP 8:- POST VALIDATION OF PATCHES
+cd ~
+. fahist_lvdbsi00170.env
+cd ~/17537119/
+./checkDBpatch.sh
+
+ +===============================================================+
+ |    Copyright (c) 2005, 2020 Oracle and/or its affiliates.     |
+ |                     All rights reserved.                      |
+ |             Oracle E-Business Suite Release 12.2              |
+ |          Database EBS Technology Codelevel Checker            |
+ +===============================================================+
+
+Validating context file: /opt/oracle/product/fahist/12.1.0/appsutil/fahist_lvdbsi00170.xml
+
+Using context file from currently set database environment:
+/opt/oracle/product/fahist/12.1.0/appsutil/fahist_lvdbsi00170.xml
+
+
+Starting Database EBS Technology Codelevel Checker, Version 120.83
+Sat Apr 24 16:42:38 EDT 2021
+Log file for this session : /opt/oracle/17537119/log/checkDBpatch_30033.log
+
+Identifying database release.
+Database release set to 12.1.0.2.
+
+Connecting to database.
+Database connection successful.
+
+Database FAHIST is in READ WRITE mode.
+
+Identifying APPS and APPLSYS schema names.
+ - APPS schema : APPS
+ - APPLSYS schema : APPLSYS
+
+Checking for DB-ETCC results table.
+Table to store DB-ETCC results already exists in the database.
+
+Checking if InMemory option is enabled.
+InMemory option is not enabled in the database.
+
+Bugfix file ./db/onprem/txk_R1220_DB_base_bugs.xml : 120.0.12020000.58
+This file will be used for identifying missing bugfixes.
+
+Mapping file ./db/onprem/txk_R1220_DB_mappings.xml : 120.0.12020000.33
+This file will be used for mapping bugfixes to patches.
+
+Identified RDBMS DST version 18.
+
+Checking Bugfix XML file for 12.1.0.2_PSU
+
+Obtained list of bugfixes to be applied and the list to be rolled back.
+Now checking Database ORACLE_HOME.
+
+The opatch utility is version 12.2.0.1.24.
+DB-ETCC is compatible with this opatch version.
+
+Found patch records in the inventory.
+
+Checking Mapping XML file for 12.1.0.2.210119
+
+All the required one-off bugfixes are present in Database ORACLE_HOME.
+
+Stored Technology Codelevel Checker results in the database FAHIST successfully.
+
+Finished checking fixes for Oracle Database: Sat Apr 24 16:42:52 EDT 2021
+
+Log file for this session: /opt/oracle/17537119/log/checkDBpatch_30033.log
+
+===============================================================================
+
+cd ~
+sqlplus / as sysdba
+@adgrants.sql apps
+
+sqlplus / as sysdba
+@?/rdbms/admin/utlrp.sql
+
+
+break on c1 skip 2
+set pages 999
+col c1 heading 'owner' format a15
+col c2 heading 'name' format a40
+col c3 heading 'type' format a15
+
+ttitle 'Invalid|Objects'
+select owner c1,object_type c3,object_name c2 from dba_objects where status != 'VALID'
+order by owner,object_type;
+
+
+Sat Apr 24                                                             page    1
+                                    Invalid
+                                    Objects
+
+owner           type            name
+--------------- --------------- ----------------------------------------
+APPS            PACKAGE BODY    XXBNS_GRM_FAH_EVENT_PKG
+                PACKAGE BODY    XXBNS_LM_IFRS16_FAH_EVENT_PKG
+                PACKAGE BODY    XXBNS_FAH_UK_PKG
+                PACKAGE BODY    XXBNS_FAH_EVENTS_PKG
+
+exit;
+
+
+STEP 9:- JAVA PATCHING ON DB SERVER 
+cd ~
+. fahist_lvdbsi00170.env
+cd /u07/patches/19CUPGRADE/JAVA
+cp -pr jre-7u291-linux-x64.tar.gz $ORACLE_HOME/appsutil
+echo $ORACLE_HOME
+$ORACLE_HOME/appsutil/jre/bin/java -version
+cd $ORACLE_HOME/appsutil
+tar -zxvf jre-7u291-linux-x64.tar.gz
+rm -rf jre-7u291-linux-x64.tar.gz
+mv jre jre_`date +%d%m%y`
+mv jre1.7.0_291 jre
+$ORACLE_HOME/appsutil/jre/bin/java -version
+
+
+STEP 10:- BACK UP THE ORACLE HOME 
+sqlplus / as sysdba
+shut immediate
+exit
+cd /u07/oracle or cd /u01
+tar -cvf FAHIST_`date +%d%m%y`.tar FAHDEV/ --exclude={"12.1.0_orig"} 
+
+THIS COMPLETE THE DATABASE PATCHING FOR 12C DATABASE TO JAN 2021 PSU
+-----------APPLICATION SPECTIFIC PATCHING---------------
+
+Oracle E-Business Suite 12.2 Patching Technology Components Guide (Doc ID 1355068.1)
+Oracle E-Business Suite Release 12 Critical Patch Update Knowledge Document (January 2021) (Doc ID 2737201.1)
+Applying the Latest AD and TXK Release Update Packs to Oracle E-Business Suite Release 12.2 (Doc ID 1617461.1)
+
+
+TAKE BACKUP OF FS1 FILE SYSTEM
+as a root user 
+cd /app
+tar -czvf /bns/fahist.tar.gz fahist/
+
+
+
+
+
+
+
+
+

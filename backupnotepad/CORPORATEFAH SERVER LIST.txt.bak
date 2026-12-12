@@ -1,0 +1,215 @@
+FAH DEV
+-------------------------
+Database server: lvdbsi00134.cloud.bns 
+fclvdbsi001341/Spring2017
+fclvdbsi001342/Spring2017
+fclvdbsi001343/Spring2017
+fclvdbsi001344/Spring2017
+fclvdbsi001345/Spring2017
+oracle/
+sys/
+system/Sysdev2017
+xxbns/xxbnsfahdev
+
+Application Server:- lvappi01505.cloud.bns/172.26.142.55
+fclvappi015051/Scotiafahdev2017
+fclvappi015052/Scotiafahdev2017
+fclvappi015053/Scotiafahdev2017
+fclvappi015054/Scotiafahdev2017
+fclvappi015055/Scotiafahdev2017
+fahdev/Scotia44fahdev
+apps/FAHdev2017
+weblogic/Passw0rd
+SYSADMIN/welcome321
+INTERFACES/
+http://lvappi01505.cloud.bns:7001/console
+http://lvappi01505.cloud.bns:8000/OA_HTML/AppsLogin
+
+
+FAH IST
+-------------------------
+Database server: lvdbsi00170.cloud.bns  --PAM access
+fclvdbsi001701/Spring2017
+fclvdbsi001702/Spring2017
+fclvdbsi001703/Spring2017
+fclvdbsi001704/Spring2017/oNGr%Rvb9kC2%d*u
+fclvdbsi001705/Spring2017
+oracle/Spring2017
+sys/
+system/Sysist2017
+xxbns/xxbnsfahist
+
+Application Server:- lvappi01809.cloud.bns/172.26.120.28
+fclvappi018091/Spring2017
+fclvappi018092/Spring2017
+fclvappi018093/Spring2017
+fclvappi018094/Spring2017
+fclvappi018095/Spring2017
+fahist/fah44ist
+apps/FAHist2017
+weblogic/Passw0rd
+sysadmin/SYSADMist
+INTERFACES/
+http://lvappi01809.cloud.bns:7001/console
+http://lvappi01809.cloud.bns:8000/OA_HTML/AppsLogin
+
+FAH GLD
+-------------------------
+Database server: lvdbsi00169.cloud.bns 
+fclvdbsi001691/Spring2017
+fclvdbsi001692/Spring2017
+fclvdbsi001693/Spring2017
+fclvdbsi001694/Spring2017
+fclvdbsi001695/Spring2017
+oracle/Spring2017
+sys/
+system/Sysgld2017
+xxbns/xxbnsfahgld
+
+Application Server:- lvappi01808.cloud.bns/172.26.120.29
+fclvappi018081/Spring2017
+fclvappi018082/Spring2017
+fclvappi018083/Spring2017
+fclvappi018084/Spring2017
+fclvappi018085/Spring2017
+fahgld/fah44gld
+apps/FAHgld2017
+weblogic/Passw0rd
+sysadmin/SYSADMgld
+INTERFACES/
+http://lvappi01808.cloud.bns:7001/console
+http://lvappi01808.cloud.bns:8000/OA_HTML/AppsLogin
+
+
+
+FAH QAT
+-------------------------
+Database server:- tocboahdbq01lv.uatbns.bns/10.90.194.56 (PRIMARY ACTIVE DB)
+Database server:- tocboahdbq02lv.uatbns.bns/10.90.193.84 (SECONDARY PASSIVE DB)
+Database server:- tocboahdbs01lp.bns --new server 
+Database server:- tocboahdbs02lp.bns --new server
+fcid1/
+fcid2/
+fcid3/
+fcid4/pXdvV4YZzU/Sb2y3ebZJr
+fcid5/
+fcid6/
+oracle/Spring2017/Spring2017
+sys/sysqat2017
+system/sysqat2017
+xxbns/xxbnsfahqat
+
+
+Application Server:- tocboahapq01lv.uatbns.bns/10.90.193.83 (PRIMARY ACTIVE APP)
+Application Server:- tocboahapq02lv.uatbns.bns/10.90.193.82 (SECONDARY PASSIVE APP)
+Application Server:- tocboahaps01lv.bns/10.90.193.134 (PRIMARY ACTIVE APP) --new server
+fcid1/
+fcid2/
+fcid3/
+fcid4/Ces8W9vV7f/7dPHz2sQJg
+fcid5/
+fcid6/
+fahqat/
+apps/FAHQat2017
+weblogic/Passw0rd
+sysadmin/SYSADMqat
+INTERFACES/F1Q2n4erfaMt
+http://tocboahapq01lv.uatbns.bns:7001/console
+http://tocboahapq01lv.uatbns.bns:8000/OA_HTML/AppsLogin
+
+FAH PROD
+-------------------------
+Database server:- tocgoahdbp01lv.bns/10.57.25.245 (PRIMARY ACTIVE DB)
+Database server:- tocgoahdbp02lv.bns/10.57.25.246 (SECONDARY PASSIVE DB)
+Database server:- tocgoahdbp01lp.bns --new server
+Database server:- tocgoahdbp02lp.bns --new server
+fcid1/
+fcid2/
+fcid3/
+fcid4/KKg2Db4jc7/iwif3UfQYB
+fcid5/
+fcid6/
+oracle/
+sys/
+system/sysprd2017
+xxbns/xxbnsfahprd
+
+Application Server:- tocgoahapp01lv.bns/10.57.25.244 (PRIMARY ACTIVE APP)
+Application Server:- tocboahapp01lv.bns/10.90.65.51 (SECONDARY ACTIVE APP)
+Application Server:- tocgoahaps01lv.bns/10.57.40.234 (PRIMARY ACTIVE APP)
+fcid1/
+fcid2/
+fcid3/
+fcid4/6nmUBHhuiM/xEL3mAszmN
+fcid5/
+fcid6/
+fahprd/
+apps/FAHPrd2017
+weblogic/Passw0rd
+sysadmin/SYSADMprod 
+INTERFACES/
+http://tocgoahapp01lv.bns:7001/console
+http://tocgoahapp01lv.bns:8000/OA_HTML/AppsLogin
+
+
+FAH DR
+-------------------------
+Database server:- tocboahdbp01lv.bns/10.90.65.52 (PRIMARY PASSIVE DB)
+Database server:- tocboahdbp01lp.bns
+fcid1/
+fcid2/
+fcid3/
+fcid4/2cYE2LPGGR
+fcid5/
+fcid6/
+oracle/
+sys/
+system/
+xxbns/
+
+Application Server:- tocboahapp01lv.bns/10.90.65.51 (PASSIVE APPLICATION NOT RUNNING)
+Application Server:- tocboahapq01lv.bns
+fcid1/
+fcid2/
+fcid3/
+fcid4/
+fcid5/
+fcid6/
+fahgld/
+apps/
+weblogic/Passw0rd
+sysadmin/
+INTERFACES/
+http://tocboahapp01lv.bns:7001/console
+http://tocboahapp01lv.bns:8000/OA_HTML/AppsLogin
+
+lvappi00439.bns
+fclvappi004391/Spring2020
+fclvappi004392/Spring2020
+fclvappi004393/Spring2020
+fclvappi004394/Spring2020
+fclvappi004395/Spring2020
+
+
+
+TOCGOAHDBP01LP
+TOCGOAHDBP02LP
+TOCBOAHDBP01LP
+TOCBOAHDBS01LP
+
+tocgoahaps01lv.bns PROD
+tocboahaps01lv.bns QAT 
+SID:-
+s5026159 - suman chander
+s2300421 - surath swetha
+s2247840 - tarafdar soum
+s3108152 - dhar swathi
+s2569104 - kumar praveen 
+s7938964 - niranjan maria
+s2254727 - abebe
+s2507156 - Asad Nazir
+
+DBA SIDs:
+s4791926            Kevin Ma
+s7638376          Tom Zhang
+s6131444          John Lai 

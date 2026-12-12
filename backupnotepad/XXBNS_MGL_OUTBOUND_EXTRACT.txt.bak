@@ -1,0 +1,590 @@
+[pfahprd@tocgfahapp01lp sql]$ cat XXBNS_MGL_OUTBOUND_EXTRACT.sql
+/*------------------------------------------------------------------------------------------------------
+  -- Name           :  XXBNS_MGL_OUTBOUND_EXTRACT.sql
+  -- Purpose       :  Script to create Outbound Exports for MGLpeoplesoft - Detail and YTD
+  -- Work Request  :  MEXICO LATAM FAH Implementation
+  -- Creation Date :  20-JAN-2019
+  -- Author        :  Infosys
+  ------------------------------------------------------------------------------------------------------
+  ------------------------------------------------------------------------------------------------------
+ -- Modification History :
+  ------------------------------------------------------------------------------------------------------
+  -- Date          Version          Changed for                 Changed by
+  ------------------------------------------------------------------------------------------------------
+
+  ------------------------------------------------------------------------------------------------------*/
+
+whenever oserror  exit failure rollback
+whenever sqlerror exit failure rollback
+
+ttitle off
+btitle off
+set pause off
+set wrap on
+set space 0
+set feedback off
+set pagesize 0
+set linesize 32000
+SET TRIMSPOOL ON
+set verify off
+set echo off
+set timing off
+set termout off
+column fns new_val sfilename
+column fnsc new_val scfilename
+column yfns new_val syfilename
+column yfnsc new_val scyfilename
+column mgldte new_val mgl_date
+column ycount new_val ytd_count
+column YTDSUM_DR new_val ytd_sum_dr
+column YTDSUM_CR new_val ytd_sum_cr
+column YTDCOUNT_CR new_val ytd_count_cr
+column YTDCOUNT_DR new_val ytd_count_dr
+
+set serveroutput on size 1000000
+set echo on
+set termout on
+
+
+select lower(('MGL_EBS_'||to_char(curbusdate,'yyyyddd')||'_'||to_char(sysdate,'HHMISS'))) fns from xxbns.xxbns_mgl_proc_dates where source = 'INEA';
+select lower(('MGL_EBS_ctl_'||to_char(curbusdate,'yyyyddd')||'_'||to_char(sysdate,'HHMISS'))) fnsc from xxbns.xxbns_mgl_proc_dates where source = 'INEA';
+select lower(('MGL_EBS_YTD_'||to_char(curbusdate,'yyyyddd')||'_'||to_char(sysdate,'HHMISS'))) yfns from xxbns.xxbns_mgl_proc_dates where source = 'INEA';
+select lower(('MGL_EBS_YTD_ctl_'||to_char(curbusdate,'yyyyddd')||'_'||to_char(sysdate,'HHMISS'))) yfnsc from xxbns.xxbns_mgl_proc_dates where source = 'INEA';
+select (select to_char(curbusdate,'YYYY/MM/DD') from xxbns.xxbns_mgl_proc_dates where source = 'INEA') mgldte from dual;
+
+
+---Count of YTD -----
+
+SELECT count(lpad('LOCAL',10,' ')          --Ledger
+||'&mgl_date'                                                      -- XLL.ACCOUNTING_DATE
+||gcc.segment1                                                                                                                    -- BUSINESS_UNIT_GL
+||GCC.SEGMENT2                                                                                                               -- ACCOUNT
+||gcc.segment3                                                                                                     -- DEPTID
+||GCC.SEGMENT4                                                                                                               -- OPERATING_UNIT
+||gcc.segment6                                                                         -- PRODUCT
+||(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                             --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end)                                                                                                              -- FUND_CODE
+||'     '                                                                                                        -- AFFILIATE
+||'      '                                                                                                       -- AFFILIATE_INTRA2
+||gcc.segment8                                                                                                                    -- CUSTOMER SEGMENT
+||gcc.segment9                                                                                                                    -- LOCATION
+||gcc.segment10                                                                                                    -- BOOK_CODE
+||'MXN'
+||HDR.CURRENCY_CODE
+||lpad(0,28,0)
+||case when sum(nvl2(gcc.accounted_dr,gcc.accounted_dr,gcc.accounted_cr*-1)) >= 0
+    then lpad(sum(nvl2(gcc.accounted_dr,gcc.accounted_dr,gcc.accounted_cr*-1)),28,0)
+    when sum(nvl2(gcc.accounted_dr,gcc.accounted_dr,gcc.accounted_cr*-1)) < 0
+    then '-'||(lpad(ABS(sum(nvl2(gcc.accounted_dr,gcc.accounted_dr,gcc.accounted_cr*-1))),27,0))
+    end ) "ycount"                                                                                                    
+FROM
+                GL_JE_HEADERS HDR,
+                GL_JE_LINES LN,
+                GL_JE_LINES_V GCC
+   WHERE 1=1
+   AND HDR.STATUS = 'P'
+   AND HDR.LEDGER_ID = '&&2'
+        AND (GCC.SEGMENT10 = 'C' OR (gcc.segment7 IN ('SBR', 'MXD') and gcc.segment10 in ('B','M')))
+   AND LN.JE_HEADER_ID = HDR.JE_HEADER_ID
+   AND LN.LEDGER_ID = HDR.LEDGER_ID
+   AND LN.PERIOD_NAME = HDR.PERIOD_NAME
+   AND LN.EFFECTIVE_DATE = HDR.DEFAULT_EFFECTIVE_DATE
+   AND GCC.JE_HEADER_ID = LN.JE_HEADER_ID
+   AND GCC.CODE_COMBINATION_ID= LN.CODE_COMBINATION_ID
+   AND GCC.JE_LINE_NUM = LN.JE_LINE_NUM
+group by
+     'LOCAL',
+ '&mgl_date',
+gcc.segment1,
+GCC.SEGMENT2,                                                                                                         
+gcc.segment3,
+GCC.SEGMENT4,                                                                                                         
+gcc.segment6,
+(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                               --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end),                                                                                                      
+gcc.segment8,
+gcc.segment9,
+gcc.segment10,
+'MXN',
+HDR.currency_code
+;
+
+-----YTD_COUNT_CR----
+
+SELECT count(rpad('LOCAL',10,' ')
+||'&mgl_date'
+||gcc.segment1
+||GCC.SEGMENT2
+||gcc.segment3
+||GCC.SEGMENT4
+||gcc.segment6
+||(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                             --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end)
+||'     '
+||'      '
+||gcc.segment8
+||gcc.segment9
+||gcc.segment10
+||'MXN'
+||HDR.CURRENCY_CODE
+||lpad(0,28,0)
+||sum(nvl(gcc.accounted_dr,gcc.accounted_cr*-1))) AS "YTDCOUNT_CR"                                                    
+FROM
+                GL_JE_HEADERS HDR,
+                GL_JE_LINES LN,
+                GL_JE_LINES_V GCC
+   WHERE 1=1
+   AND HDR.STATUS = 'P'
+   AND HDR.LEDGER_ID = '&&2'
+        AND (GCC.SEGMENT10 = 'C' OR (gcc.segment7 IN ('SBR', 'MXD') and gcc.segment10 in ('B','M')))
+   AND LN.JE_HEADER_ID = HDR.JE_HEADER_ID
+   AND LN.LEDGER_ID = HDR.LEDGER_ID
+   AND LN.PERIOD_NAME = HDR.PERIOD_NAME
+   AND LN.EFFECTIVE_DATE = HDR.DEFAULT_EFFECTIVE_DATE
+   AND GCC.JE_HEADER_ID = LN.JE_HEADER_ID
+   AND GCC.CODE_COMBINATION_ID= LN.CODE_COMBINATION_ID
+   AND GCC.JE_LINE_NUM = LN.JE_LINE_NUM
+group by
+     'LOCAL',
+ '&mgl_date',
+gcc.segment1,
+GCC.SEGMENT2,                                                                                                         
+gcc.segment3,
+GCC.SEGMENT4,                                                                                                         
+gcc.segment6,
+(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                               --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end),                                                                                                      
+gcc.segment8,
+gcc.segment9,
+gcc.segment10,
+'MXN',
+HDR.currency_code
+having sum(nvl(gcc.accounted_dr,gcc.accounted_cr*-1)) < 0;
+
+--YTD_COUNT_DR---
+
+SELECT count(rpad('LOCAL',10,' ')          --Ledger
+||'&mgl_date'                                                      -- XLL.ACCOUNTING_DATE
+||gcc.segment1                                                                                                                    -- BUSINESS_UNIT_GL
+||GCC.SEGMENT2                                                                                                               -- ACCOUNT
+||gcc.segment3                                                                                                     -- DEPTID
+||GCC.SEGMENT4                                                                                                               -- OPERATING_UNIT
+||gcc.segment6                                                                         -- PRODUCT
+||(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                             --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end)                                                                                                              -- FUND_CODE
+||'     '                                                                                                        -- AFFILIATE
+||'      '                                                                                                       -- AFFILIATE_INTRA2
+||gcc.segment8                                                                                                                    -- CUSTOMER SEGMENT
+||gcc.segment9                                                                                                                    -- LOCATION
+||gcc.segment10                                                                                                    -- BOOK_CODE
+||'MXN'
+||HDR.CURRENCY_CODE
+||lpad(0,28,0)
+||sum(nvl(gcc.accounted_dr,gcc.accounted_cr*-1))) AS "YTDCOUNT_DR"                                                    
+FROM
+                GL_JE_HEADERS HDR,
+                GL_JE_LINES LN,
+                GL_JE_LINES_V GCC
+   WHERE 1=1
+   AND HDR.STATUS = 'P'
+   AND HDR.LEDGER_ID = '&&2'
+AND (GCC.SEGMENT10 = 'C' OR (gcc.segment7 IN ('SBR','MXD') and gcc.segment10 in ('B','M')))
+   AND LN.JE_HEADER_ID = HDR.JE_HEADER_ID
+   AND LN.LEDGER_ID = HDR.LEDGER_ID
+   AND LN.PERIOD_NAME = HDR.PERIOD_NAME
+   AND LN.EFFECTIVE_DATE = HDR.DEFAULT_EFFECTIVE_DATE
+   AND GCC.JE_HEADER_ID = LN.JE_HEADER_ID
+   AND GCC.CODE_COMBINATION_ID= LN.CODE_COMBINATION_ID
+   AND GCC.JE_LINE_NUM = LN.JE_LINE_NUM
+group by
+     'LOCAL',
+ '&mgl_date',
+gcc.segment1,
+GCC.SEGMENT2,                                                                                                         
+gcc.segment3,
+GCC.SEGMENT4,                                                                                                         
+gcc.segment6,
+(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                               --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end),                                                                                                      
+gcc.segment8,
+gcc.segment9,
+gcc.segment10,
+'MXN',
+HDR.currency_code
+having sum(nvl(gcc.accounted_dr,gcc.accounted_cr*-1)) >= 0;
+
+---YTD DEBIT AMOUNT ----
+
+select ltrim(to_char(sum(YTDSUM_DR),'000000000000000000000000.000')) "YTDSUM_DR" from (SELECT rpad('LOCAL',10,' ')          --Ledger
+,'&mgl_date'                                                      -- XLL.ACCOUNTING_DATE
+,gcc.segment1                                                                                                                    -- BUSINESS_UNIT_GL
+,GCC.SEGMENT2                                                                                                               -- ACCOUNT
+,gcc.segment3                                                                                                     -- DEPTID
+,GCC.SEGMENT4                                                                                                               -- OPERATING_UNIT
+,gcc.segment6                                                                         -- PRODUCT
+,(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                              --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end)                                                                                                              -- FUND_CODE
+,'     '                                                                                                        -- AFFILIATE
+,'      '                                                                                                       -- AFFILIATE_INTRA2
+,gcc.segment8                                                                                                                    -- CUSTOMER SEGMENT
+,gcc.segment9                                                                                                                    -- LOCATION
+,gcc.segment10                                                                                                    -- BOOK_CODE
+,'MXN'
+,HDR.CURRENCY_CODE
+,lpad(0,28,0)
+,sum(nvl(gcc.accounted_dr,gcc.accounted_cr*-1))"YTDSUM_DR"                                                            
+FROM
+                GL_JE_HEADERS HDR,
+                GL_JE_LINES LN,
+                GL_JE_LINES_V GCC
+   WHERE 1=1
+   AND HDR.STATUS = 'P'
+   AND HDR.LEDGER_ID = '&&2'
+AND (GCC.SEGMENT10 = 'C' OR (gcc.segment7 IN ('SBR', 'MXD') and gcc.segment10 in ('B','M')))
+   AND LN.JE_HEADER_ID = HDR.JE_HEADER_ID
+   AND LN.LEDGER_ID = HDR.LEDGER_ID
+   AND LN.PERIOD_NAME = HDR.PERIOD_NAME
+   AND LN.EFFECTIVE_DATE = HDR.DEFAULT_EFFECTIVE_DATE
+   AND GCC.JE_HEADER_ID = LN.JE_HEADER_ID
+   AND GCC.CODE_COMBINATION_ID= LN.CODE_COMBINATION_ID
+   AND GCC.JE_LINE_NUM = LN.JE_LINE_NUM
+group by
+     'LOCAL',
+ '&mgl_date',
+gcc.segment1,
+GCC.SEGMENT2,                                                                                                         
+gcc.segment3,
+GCC.SEGMENT4,                                                                                                         
+gcc.segment6,
+(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                               --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end),                                                                                                      
+gcc.segment8,
+gcc.segment9,
+gcc.segment10,
+'MXN',
+HDR.currency_code
+having sum(nvl(gcc.accounted_dr,gcc.accounted_cr*-1)) >= 0);
+
+
+----YTD CREDIT AMOUNT ----
+
+select to_char(sum(YTDSUM_CR),'00000000000000000000000.000') "YTDSUM_CR" from (SELECT rpad('LOCAL',10,' ')          --Ledger
+,'&mgl_date'                                                      -- XLL.ACCOUNTING_DATE
+,gcc.segment1                                                                                                                    -- BUSINESS_UNIT_GL
+,GCC.SEGMENT2                                                                                                               -- ACCOUNT
+,gcc.segment3                                                                                                     -- DEPTID
+,GCC.SEGMENT4                                                                                                               -- OPERATING_UNIT
+,gcc.segment6                                                                         -- PRODUCT
+,(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                              --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end)                                                                                                             -- FUND_CODE
+,'     '                                                                                                        -- AFFILIATE
+,'      '                                                                                                       -- AFFILIATE_INTRA2
+,gcc.segment8                                                                                                                    -- CUSTOMER SEGMENT
+,gcc.segment9                                                                                                                    -- LOCATION
+,gcc.segment10                                                                                                    -- BOOK_CODE
+,'MXN'
+,HDR.CURRENCY_CODE
+,lpad(0,28,0)
+,sum(nvl(gcc.accounted_dr,gcc.accounted_cr*-1)) as "YTDSUM_CR"                                                        
+FROM
+                GL_JE_HEADERS HDR,
+                GL_JE_LINES LN,
+                GL_JE_LINES_V GCC
+   WHERE 1=1
+   AND HDR.STATUS = 'P'
+   AND HDR.LEDGER_ID = '&&2'
+        AND (GCC.SEGMENT10 = 'C' OR (gcc.segment7 IN ('SBR', 'MXD') and gcc.segment10 in ('B','M')))
+   AND LN.JE_HEADER_ID = HDR.JE_HEADER_ID
+   AND LN.LEDGER_ID = HDR.LEDGER_ID
+   AND LN.PERIOD_NAME = HDR.PERIOD_NAME
+   AND LN.EFFECTIVE_DATE = HDR.DEFAULT_EFFECTIVE_DATE
+   AND GCC.JE_HEADER_ID = LN.JE_HEADER_ID
+   AND GCC.CODE_COMBINATION_ID= LN.CODE_COMBINATION_ID
+   AND GCC.JE_LINE_NUM = LN.JE_LINE_NUM
+group by
+     'LOCAL',
+ '&mgl_date',
+gcc.segment1,
+GCC.SEGMENT2,                                                                                                         
+gcc.segment3,
+GCC.SEGMENT4,                                                                                                         
+gcc.segment6,
+(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                               --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end),                                                                                                      
+gcc.segment8,
+gcc.segment9,
+gcc.segment10,
+'MXN',
+HDR.currency_code
+having sum(nvl(gcc.accounted_dr,gcc.accounted_cr*-1)) < 0);
+
+set echo off
+set termout off
+set pagesize 0
+set feedback off
+set trimspool off
+set wrap off
+set linesize 265
+SPOOL &3&sfilename..txt
+
+SELECT 'SHARE'                                                           -- BUSINESS_UNIT
+||RPAD(CASE WHEN GCC.DESCRIPTION LIKE 'ADB%'                             -- LEDGER GROUP
+                   THEN 'ADB_ST_MTH' ELSE 'ACTUALS' END,10,' ')
+||RPAD(CASE WHEN GCC.DESCRIPTION LIKE 'ADB%'
+                   THEN 'MASLOCAL' ELSE 'LOCAL' END,10,' ')              -- LEDGER
+||TO_CHAR(HDR.DEFAULT_EFFECTIVE_DATE,'YYYY/MM/DD')                               -- ACCOUNTING_DATE
+||TO_CHAR(HDR.DEFAULT_EFFECTIVE_DATE,'YYYY/MM/DD')                               --Average Daily Balance Date         
+||RPAD('EBS_FEED',10,' ')                                                --APPL_JRNL_ID                               
+||gcc.segment1                                                           -- BUSINESS_UNIT_GL
+||(case when gcc.segment2 like '999999-999'     --ACCOUNT
+then '000000-000' else gcc.segment2 end)
+||(case when gcc.segment3 like '99999999'     --DEPTID
+then '00000000' else gcc.segment3 end)
+||GCC.SEGMENT4                                                           -- OPERATING_UNIT
+||(case when gcc.segment6 like '999999'     --PRODUCT
+then '000000' else gcc.segment6 end)
+||(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                             --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end)
+||'     '                                                                -- AFFILIATE
+||'      '                                                               -- AFFILIATE_INTRA2
+||gcc.segment8                                                           -- CUSTOMER SEGMENT
+||gcc.segment9                                                           -- LOCATION
+||gcc.segment10                                                          -- BOOK_CODE
+||'MXN'
+||HDR.currency_code
+||ltrim(nvl2(GCC.accounted_dr,to_char(gcc.accounted_dr,'000000000000000000000000.000'),to_char(gcc.accounted_cr*-1,'00000000000000000000000.000')))
+||ltrim(nvl2(GCC.accounted_dr,to_char(gcc.accounted_dr,'000000000000000000000000.000'),to_char(gcc.accounted_cr*-1,'00000000000000000000000.000')))
+||CASE WHEN GCC.description LIKE 'ADB%'                                  -- DOC TYPE
+                   THEN 'EBS'||'_FEED'
+                  ELSE 'EBS_FEED' END
+||rpad(GCC.JE_HEADER_ID,10,' ')                          --JNL_LINE_REF
+||rpad(decode(gcc.description,null,' ',gcc.description),30,' ')
+||'                             '
+||rpad(GCC.JE_HEADER_ID,10,' ')
+FROM        apps.GL_JE_HEADERS HDR,
+             apps.GL_JE_LINES LN,
+           apps.GL_JE_LINES_V GCC,
+       xxbns.xxbns_gl_kafka_extract gk
+  WHERE 1=1
+   AND HDR.STATUS = 'P'
+   AND HDR.LEDGER_ID = '&&2'
+   AND LN.JE_HEADER_ID = HDR.JE_HEADER_ID
+   AND LN.LEDGER_ID = HDR.LEDGER_ID
+   and gk.je_header_id = hdr.je_header_id
+   and gk.ledger_id =hdr.ledger_id
+   and gk.MGL_PROCESSED_YN = 'N'
+   and gk.je_source in ('Manual','Spreadsheet','AutoCopy','1')
+   and gk.default_effective_date = hdr.default_effective_date
+   AND LN.PERIOD_NAME = HDR.PERIOD_NAME
+   AND LN.EFFECTIVE_DATE = HDR.DEFAULT_EFFECTIVE_DATE
+   AND GCC.JE_HEADER_ID = LN.JE_HEADER_ID
+   AND GCC.CODE_COMBINATION_ID= LN.CODE_COMBINATION_ID
+   AND GCC.JE_LINE_NUM = LN.JE_LINE_NUM
+   AND (GCC.SEGMENT10 = 'C' OR (gcc.segment7 IN ('SBR', 'MXD') and gcc.segment10 in ('B','M')))
+   ;
+
+SPOOL OFF
+/
+
+SPOOL &3&scfilename..txt
+SELECT  RPAD('EBS',5,' ')
+||'&mgl_date'
+||LPAD(nvl(count(*),0),10,0)
+||LPAD(nvl(count(GCC.accounted_cr),0),10,0)
+||to_char(sum(nvl(GCC.accounted_cr*-1,0)),'00000000000000000000000.000')
+||LPAD(nvl(count(GCC.accounted_dr),0),10,0)
+||ltrim(to_char(sum(nvl(GCC.accounted_Dr,0)),'000000000000000000000000.000'))
+FROM
+                 GL_JE_HEADERS HDR,
+                GL_JE_LINES LN,
+           GL_JE_LINES_V GCC,
+           xxbns.xxbns_gl_kafka_extract gk
+  WHERE 1=1
+   AND HDR.STATUS = 'P'
+   AND HDR.LEDGER_ID = '&&2'
+   AND LN.JE_HEADER_ID = HDR.JE_HEADER_ID
+   AND LN.LEDGER_ID = HDR.LEDGER_ID
+   and gk.je_header_id = hdr.je_header_id
+   and gk.ledger_id =hdr.ledger_id
+   and gk.MGL_PROCESSED_YN = 'N'
+   and gk.je_source in ('Manual','Spreadsheet','AutoCopy','1')
+   and gk.default_effective_date = hdr.default_effective_date
+   AND LN.PERIOD_NAME = HDR.PERIOD_NAME
+   AND LN.EFFECTIVE_DATE = HDR.DEFAULT_EFFECTIVE_DATE
+   AND GCC.JE_HEADER_ID = LN.JE_HEADER_ID
+   AND GCC.CODE_COMBINATION_ID= LN.CODE_COMBINATION_ID
+   AND GCC.JE_LINE_NUM = LN.JE_LINE_NUM
+   AND (GCC.SEGMENT10 = 'C' OR (gcc.segment7 IN ('SBR', 'MXD') and gcc.segment10 in ('B','M')));
+
+SPOOL OFF;
+
+SPOOL &3&syfilename..txt
+
+SELECT rpad('LOCAL',10,' ')
+||'&mgl_date'                                                      -- XLL.ACCOUNTING_DATE
+||gcc.segment1                                                                                                                    -- BUSINESS_UNIT_GL
+||GCC.SEGMENT2                                                                                                               -- ACCOUNT
+||gcc.segment3                                                                                                     -- DEPTID
+||GCC.SEGMENT4                                                                                                               -- OPERATING_UNIT
+||gcc.segment6                                                                         -- PRODUCT
+||(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                             --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end)                                                                                                              -- FUND_CODE
+||'     '                                                                                                        -- AFFILIATE
+||'      '                                                                                                       -- AFFILIATE_INTRA2
+||gcc.segment8                                                                                                                    -- CUSTOMER SEGMENT
+||gcc.segment9                                                                                                                    -- LOCATION
+||gcc.segment10                                                                                                    -- BOOK_CODE
+||'MXN'
+||HDR.CURRENCY_CODE
+||'000000000000000000000000.000'
+||case when sum(nvl2(gcc.accounted_dr,gcc.accounted_dr,gcc.accounted_cr*-1)) >= 0
+    then ltrim(to_char(sum(nvl2(gcc.accounted_dr,gcc.accounted_dr,gcc.accounted_cr*-1)),'000000000000000000000000.000'))
+    when sum(nvl2(gcc.accounted_dr,gcc.accounted_dr,gcc.accounted_cr*-1)) < 0
+    then to_char(sum(nvl2(gcc.accounted_dr,gcc.accounted_dr,gcc.accounted_cr*-1)),'00000000000000000000000.000')
+    end                                                                                                               
+FROM
+                GL_JE_HEADERS HDR,
+                GL_JE_LINES LN,
+                GL_JE_LINES_V GCC
+                   WHERE 1=1
+   AND HDR.STATUS = 'P'
+   AND HDR.LEDGER_ID = '&&2'
+        AND (GCC.SEGMENT10 = 'C' OR (gcc.segment7 IN ('SBR','MXD') and gcc.segment10 in ('B','M')))
+   AND LN.JE_HEADER_ID = HDR.JE_HEADER_ID
+   AND LN.LEDGER_ID = HDR.LEDGER_ID
+   AND LN.PERIOD_NAME = HDR.PERIOD_NAME
+   AND LN.EFFECTIVE_DATE = HDR.DEFAULT_EFFECTIVE_DATE
+   AND GCC.JE_HEADER_ID = LN.JE_HEADER_ID
+   AND GCC.CODE_COMBINATION_ID= LN.CODE_COMBINATION_ID
+   AND GCC.JE_LINE_NUM = LN.JE_LINE_NUM
+group by
+     'LOCAL',
+'&mgl_date',
+gcc.segment1,
+GCC.SEGMENT2,                                                                                                         
+gcc.segment3,
+GCC.SEGMENT4,                                                                                                         
+gcc.segment6,
+(case when gcc.segment7 IN ('SOP','FWD','TEF','MDI','CES','K2D','MXD')                                               --FUND CODE
+then 'EMN'
+when gcc.segment7 = 'HAQ'
+then 'EHQ'
+when gcc.segment7 = 'SBR'
+then 'ESB'
+else 'XYZ' end),                                                                                                      
+gcc.segment8,
+gcc.segment9,
+gcc.segment10,
+'MXN',
+HDR.currency_code
+;
+
+SPOOL OFF
+/
+
+SPOOL &3&scyfilename..txt
+
+SELECT  (RPAD('EBS',5,' ')||('&mgl_date')||LPAD(&ytd_count,10,'0')||LPAD(&ytd_count_cr,10,'0')||TO_CHAR(&ytd_sum_cr,'00000000000000000000000.000')||LPAD(&ytd_count_dr,10,0)||LTRIM(to_char(&ytd_sum_dr,'000000000000000000000000.000')))
+        FROM dual;
+
+SPOOL OFF;
+
+host chmod 777 &3&sfilename*
+host chmod 777 &3&scfilename*
+host chmod 777 &3&syfilename*
+host chmod 777 &3&scyfilename*
+
+----------------------------------------------Update MGL process flag in GL_Kafka_extract -----------------------
+-----------------------------------------------------------------------------------------------------------------
+
+UPDATE xxbns.xxbns_gl_kafka_extract X
+SET MGL_PROCESSED_YN = 'Y',
+MGL_EXTRACT_DATE = SYSDATE
+where MGL_PROCESSED_YN = 'N'
+AND (X.JE_HEADER_ID, X.LEDGER_ID, X.JE_BATCH_ID) IN
+(SELECT DISTINCT hdr.JE_HEADER_ID, hdr.LEDGER_ID, hdr.JE_BATCH_ID FROM
+    GL_JE_HEADERS hdr,
+GL_JE_LINES_V GCC,
+GL_JE_LINES LN,
+xxbns.xxbns_gl_kafka_extract gk
+  WHERE 1=1
+   AND HDR.STATUS = 'P'
+   AND HDR.LEDGER_ID = '&&2'
+   AND LN.JE_HEADER_ID = HDR.JE_HEADER_ID
+   AND LN.LEDGER_ID = HDR.LEDGER_ID
+   and gk.je_header_id = hdr.je_header_id
+   and gk.ledger_id =hdr.ledger_id
+   and gk.MGL_PROCESSED_YN = 'N'
+   and gk.je_source in ('Manual','Spreadsheet','AutoCopy','1')
+   and gk.default_effective_date = hdr.default_effective_date
+   AND LN.PERIOD_NAME = HDR.PERIOD_NAME
+   AND LN.EFFECTIVE_DATE = HDR.DEFAULT_EFFECTIVE_DATE
+   AND GCC.JE_HEADER_ID = LN.JE_HEADER_ID
+   AND GCC.CODE_COMBINATION_ID= LN.CODE_COMBINATION_ID
+   AND GCC.JE_LINE_NUM = LN.JE_LINE_NUM
+   AND (GCC.SEGMENT10 = 'C' OR (gcc.segment7 IN ('SBR', 'MXD') and gcc.segment10 in ('B','M'))))
+   ;
+commit;
+
+exit
+/
